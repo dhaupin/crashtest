@@ -4,7 +4,7 @@
   "spec": {
     "title": "The packstruct spec, version 1",
     "transcript": "labs/packstruct-backfill/SPEC-v1.md",
-    "source": "dhaupin/packstruct spec/SPEC.md - transcribed byte-exact from the npm package @1.1.0 (2026-11-06 re-transcription, the lane's exact devDependency basis) at the release commit 5e473120ed73c5a38b88644cc101be492d5dc2a2; the original transcription came from the git SHA b0e305034c974ad133b83e3b1c3cb27094d1de46, whose spec state this text supersedes with the v1.1.0 additive rows. Verify with node labs/packstruct-backfill/verify-spec.mjs node_modules/packstruct",
+    "source": "dhaupin/packstruct spec/SPEC.md - transcribed byte-exact from the npm package @1.1.3 (2026-11-29 re-transcription, the lane's exact devDependency basis) at the release commit 32ece32f33829356eab5977484e9ef23052c9234; the original transcription came from the git SHA b0e305034c974ad133b83e3b1c3cb27094d1de46, and the v1.1.0 re-transcription from 5e473120ed73c5a38b88644cc101be492d5dc2a2, whose spec state this text supersedes with the v1.2.0 profile rows and the v1.3.0 relevance row. Verify with node labs/packstruct-backfill/verify-spec.mjs node_modules/packstruct",
     "specKeyGrammar": "\"<section>/<term>[/<term>...]\": the section cites a SPEC heading (1-11); every term must appear VERBATIM in that section of the committed transcript - the pin test resolves each key against SPEC-v1.md, never against memory"
   },
   "note": "specKey values were filled deliberately (2026-10-24) the moment SPEC v1 became addressable - transcribed against the committed transcript (SPEC-v1.md, pinned SHA) in the same review that landed them (dhaupin/crashtest#20 sequencing: fixtures transcribe the spec, never invent). Every host-owned shape row (R08-R19, A01, A02, A04) cites section 2's host-owned acknowledged-keys paragraph: the spec ACKNOWLEDGES the key and the HOST owns its shape rules - the granular engine cite stays in each row's hostRule. null is now a regression.",
@@ -15,7 +15,9 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - 'is not a JSON object'",
       "specKey": "§2/pack.json",
-      "setup": { "whole": [] },
+      "setup": {
+        "whole": []
+      },
       "throwsIncludes": "is not a JSON object",
       "note": "array manifests (and null) never parse-validate."
     },
@@ -24,7 +26,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - REQUIRED_KEYS presence check",
       "specKey": "§2/schemaVersion",
-      "setup": { "drop": ["schemaVersion"] },
+      "setup": {
+        "drop": [
+          "schemaVersion"
+        ]
+      },
       "throwsIncludes": "missing \"schemaVersion\"",
       "note": "the required-key family is checked before types (R05) and version (R06)."
     },
@@ -33,7 +39,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - REQUIRED_KEYS presence check",
       "specKey": "§2/name",
-      "setup": { "drop": ["name"] },
+      "setup": {
+        "drop": [
+          "name"
+        ]
+      },
       "throwsIncludes": "missing \"name\""
     },
     {
@@ -41,7 +51,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - REQUIRED_KEYS presence check",
       "specKey": "§2/description",
-      "setup": { "drop": ["description"] },
+      "setup": {
+        "drop": [
+          "description"
+        ]
+      },
       "throwsIncludes": "missing \"description\""
     },
     {
@@ -49,7 +63,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - string-typed required keys",
       "specKey": "§2/description",
-      "setup": { "set": { "description": 42 } },
+      "setup": {
+        "set": {
+          "description": 42
+        }
+      },
       "throwsIncludes": "\"description\" must be a string"
     },
     {
@@ -57,7 +75,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - schemaVersion must be 1",
       "specKey": "§2/schemaVersion",
-      "setup": { "set": { "schemaVersion": 2 } },
+      "setup": {
+        "set": {
+          "schemaVersion": 2
+        }
+      },
       "throwsIncludes": "unsupported schemaVersion 2 (have: 1)",
       "note": "the message quotes BOTH sides - a spec echo already living in the host."
     },
@@ -66,7 +88,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - name grammar /^[a-z0-9][a-z0-9-]*$/",
       "specKey": "§2/name",
-      "setup": { "set": { "name": "Nope!" } },
+      "setup": {
+        "set": {
+          "name": "Nope!"
+        }
+      },
       "throwsIncludes": "not kebab-case"
     },
     {
@@ -74,7 +100,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - host-owned \"package\" must be a string when present",
       "specKey": "§2/host-owned/package",
-      "setup": { "set": { "package": 42 } },
+      "setup": {
+        "set": {
+          "package": 42
+        }
+      },
       "throwsIncludes": "\"package\" must be a string",
       "note": "host-owned key, acknowledged pre-freeze by packstruct#20 - shape-validated, never a spec violation."
     },
@@ -83,7 +113,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - host-owned \"plugins\" must be an array of non-empty strings",
       "specKey": "§2/host-owned/plugins",
-      "setup": { "set": { "plugins": "x" } },
+      "setup": {
+        "set": {
+          "plugins": "x"
+        }
+      },
       "throwsIncludes": "\"plugins\" must be an array"
     },
     {
@@ -91,7 +125,14 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validatePackManifest - plugins members must be non-empty strings",
       "specKey": "§2/host-owned/plugins",
-      "setup": { "set": { "plugins": ["ok.js", ""] } },
+      "setup": {
+        "set": {
+          "plugins": [
+            "ok.js",
+            ""
+          ]
+        }
+      },
       "throwsIncludes": "non-empty ESM specifiers"
     },
     {
@@ -99,7 +140,11 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - env claims must be an object",
       "specKey": "§2/host-owned/env",
-      "setup": { "set": { "env": [] } },
+      "setup": {
+        "set": {
+          "env": []
+        }
+      },
       "throwsIncludes": "claims must be an object"
     },
     {
@@ -107,7 +152,13 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - claim kinds are d1/kv/routes/seed",
       "specKey": "§2/host-owned/env",
-      "setup": { "set": { "env": { "storage": {} } } },
+      "setup": {
+        "set": {
+          "env": {
+            "storage": {}
+          }
+        }
+      },
       "throwsIncludes": "unrecognized claim \"storage\""
     },
     {
@@ -115,7 +166,15 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - binding names must match [A-Za-z_][A-Za-z0-9_]*",
       "specKey": "§2/host-owned/env",
-      "setup": { "set": { "env": { "d1": { "db-tables": {} } } } },
+      "setup": {
+        "set": {
+          "env": {
+            "d1": {
+              "db-tables": {}
+            }
+          }
+        }
+      },
       "throwsIncludes": "binding names must match"
     },
     {
@@ -123,7 +182,17 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - kv claims take an empty object for now",
       "specKey": "§2/host-owned/env",
-      "setup": { "set": { "env": { "kv": { "UPLOADS": { "ttl": 1 } } } } },
+      "setup": {
+        "set": {
+          "env": {
+            "kv": {
+              "UPLOADS": {
+                "ttl": 1
+              }
+            }
+          }
+        }
+      },
       "throwsIncludes": "takes an empty object for now",
       "note": "the forward-compat drawer is LOUD, not silently demanding: a future per-binding kv prop lands as a schema change, never a quiet accept."
     },
@@ -132,7 +201,17 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - d1 claims accept only \"tables\"",
       "specKey": "§2/host-owned/env",
-      "setup": { "set": { "env": { "d1": { "DB": { "sql": true } } } } },
+      "setup": {
+        "set": {
+          "env": {
+            "d1": {
+              "DB": {
+                "sql": true
+              }
+            }
+          }
+        }
+      },
       "throwsIncludes": "accepts only \"tables\""
     },
     {
@@ -140,7 +219,17 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - d1 tables must be an array of table names",
       "specKey": "§2/host-owned/env",
-      "setup": { "set": { "env": { "d1": { "DB": { "tables": "charges" } } } } },
+      "setup": {
+        "set": {
+          "env": {
+            "d1": {
+              "DB": {
+                "tables": "charges"
+              }
+            }
+          }
+        }
+      },
       "throwsIncludes": "must be an array of table names"
     },
     {
@@ -148,7 +237,13 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - routes must be an array of route names",
       "specKey": "§2/host-owned/env/routes",
-      "setup": { "set": { "env": { "routes": "charge" } } },
+      "setup": {
+        "set": {
+          "env": {
+            "routes": "charge"
+          }
+        }
+      },
       "throwsIncludes": "\"routes\" must be an array"
     },
     {
@@ -156,7 +251,15 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - seed kinds are kv/d1",
       "specKey": "§2/host-owned/env/seed",
-      "setup": { "set": { "env": { "seed": { "sql": {} } } } },
+      "setup": {
+        "set": {
+          "env": {
+            "seed": {
+              "sql": {}
+            }
+          }
+        }
+      },
       "throwsIncludes": "is not a seed kind"
     },
     {
@@ -164,7 +267,21 @@
       "kind": "refuse",
       "hostRule": "packs/loader.js validateEnvClaims - seed d1 rows must be an array of row objects",
       "specKey": "§2/host-owned/env/seed",
-      "setup": { "set": { "env": { "seed": { "d1": { "DB": { "charges": { "rows": "x" } } } } } } },
+      "setup": {
+        "set": {
+          "env": {
+            "seed": {
+              "d1": {
+                "DB": {
+                  "charges": {
+                    "rows": "x"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "throwsIncludes": "must be an array of row objects"
     },
     {
@@ -172,8 +289,14 @@
       "kind": "accept",
       "hostRule": "packs/loader.js validatePackManifest - host-owned \"package\" shape-validated and preserved",
       "specKey": "§2/host-owned/package",
-      "setup": { "set": { "package": "@vendor/crashtest-pack-next-mw" } },
-      "expect": { "package": "@vendor/crashtest-pack-next-mw" },
+      "setup": {
+        "set": {
+          "package": "@vendor/crashtest-pack-next-mw"
+        }
+      },
+      "expect": {
+        "package": "@vendor/crashtest-pack-next-mw"
+      },
       "note": "the linter-level hazard that motivated the pre-freeze fold: a future registry-joining pack carries this key and must PASS."
     },
     {
@@ -181,8 +304,18 @@
       "kind": "accept",
       "hostRule": "packs/loader.js validatePackManifest - host-owned \"plugins\" array of non-empty strings is accepted (shape only)",
       "specKey": "§2/host-owned/plugins",
-      "setup": { "set": { "plugins": ["./lib/a.js"] } },
-      "expect": { "plugins": ["./lib/a.js"] },
+      "setup": {
+        "set": {
+          "plugins": [
+            "./lib/a.js"
+          ]
+        }
+      },
+      "expect": {
+        "plugins": [
+          "./lib/a.js"
+        ]
+      },
       "note": "manifest-level only; actual import resolution is pinned by test/packs.test.js + test/presets-plugins.test.js, never here."
     },
     {
@@ -190,20 +323,56 @@
       "kind": "accept",
       "hostRule": "packs/loader.js validatePackManifest - entry defaults to index.js when absent",
       "specKey": "§2/entry",
-      "setup": { "drop": ["entry"] },
-      "expect": { "entry": "index.js" }
+      "setup": {
+        "drop": [
+          "entry"
+        ]
+      },
+      "expect": {
+        "entry": "index.js"
+      }
     },
     {
       "id": "A04",
       "kind": "accept",
       "hostRule": "packs/loader.js validateEnvClaims - the full claims shape normalizes to { d1, kv, routes, seed }",
       "specKey": "§2/host-owned/env",
-      "setup": { "set": { "env": { "d1": { "DB": { "tables": ["relay"] } }, "kv": { "SYNC": {} }, "routes": ["push", "pull"] } } },
+      "setup": {
+        "set": {
+          "env": {
+            "d1": {
+              "DB": {
+                "tables": [
+                  "relay"
+                ]
+              }
+            },
+            "kv": {
+              "SYNC": {}
+            },
+            "routes": [
+              "push",
+              "pull"
+            ]
+          }
+        }
+      },
       "expect": {
         "envNormalized": {
-          "d1": { "DB": { "tables": ["relay"] } },
-          "kv": { "SYNC": {} },
-          "routes": ["push", "pull"],
+          "d1": {
+            "DB": {
+              "tables": [
+                "relay"
+              ]
+            }
+          },
+          "kv": {
+            "SYNC": {}
+          },
+          "routes": [
+            "push",
+            "pull"
+          ],
           "seed": {}
         }
       }
