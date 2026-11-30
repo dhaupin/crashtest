@@ -62,3 +62,9 @@ updates:
       github-actions:
         patterns:
           - "*"
+        # Without this filter the group swallows majors too, contradicting the
+        # header: a major action bump deserves its own review. Matches the npm
+        # groups above and prestruct/freestruct.
+        update-types:
+          - minor
+          - patch
