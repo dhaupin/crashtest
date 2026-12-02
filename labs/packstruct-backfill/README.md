@@ -26,14 +26,15 @@ made-up pack shape:
    became addressable on 2026-10-24 (packstruct landed its SPEC at
    `spec/SPEC.md`), so the placeholder era is over: the fill transcribed it
    instead - the byte-exact copy lives at `SPEC-v1.md`, pinned to
-   dhaupin/packstruct@`5e473120ed73c5a38b88644cc101be492d5dc2a2` (the v1.1.0 release commit; the original
-   b0e305034c974ad133b83e3b1c3cb27094d1de46 transcription is superseded), and every
+   dhaupin/packstruct@`32ece32f33829356eab5977484e9ef23052c9234` (the v1.1.3 release commit; the
+   b0e305034c974ad133b83e3b1c3cb27094d1de46 original and the
+   5e473120ed73c5a38b88644cc101be492d5dc2a2 v1.1.0 re-transcription are superseded), and every
    matrix row's `specKey` (`"<section>/<term>[/<term>...]"`) must resolve
    verbatim against that transcript in the pin test. Bumping the pin means a
    re-transcribe + specKey re-review in the same commit
    (`verify-spec.mjs` is the check, CI runs it right beside the lint lane).
    Install shape (2026-10-24, once packstruct published): the exact
-   devDependency `"packstruct": "1.0.0"` in package.json - no float; the
+   devDependency `"packstruct": "1.1.3"` in package.json - no float; the
    npm wrapper ships the same `spec/SPEC.md` path, so the verify reads it
    straight out of node_modules. The SHA above stays as the transcript's
    provenance.

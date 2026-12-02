@@ -6,6 +6,34 @@ Format: [Keep a Changelog](https://keepachangelog.com/) - sections head `## [ver
 
 ## [Unreleased]
 
+### Changed (2026-12-02)
+
+- **Agent time is a house rule.** `AGENTS.md` carries the maintainer policy near the top: stop when done, stop when stuck, spend budget on understanding, leave the trail. It is prose policy, not a battery check (railyard#125).
+
+### Fixed: the npm parity gate had no teeth (it passed with the link deleted)
+
+The gate claimed to prove every surface advertises the package on npm, but it
+asked only whether *any* of several surfaces carried a link
+(`hits.length > 0`). A footer rewrite or a rebrand sweep that drops the link
+from the docs layout left the test green, because a nav file still had one.
+Measured, not assumed: deleting the npm link from `docs/_layouts/default.html`
+and rerunning the old gate gave 3 pass, 0 fail.
+
+The gate is now one predicate over an explicit `REQUIRED` list, so each named
+surface is checked on its own, and it resolves all three lawful link shapes to
+their real source of truth: the literal URL, `{ site.npm_url }` against
+`docs/_config.yml`, and `{ site.title }` against the docs title. A templated
+link is only accepted while the value it interpolates names the package.
+Two mutation tests prove it bites: a stripped surface is refused, and a link
+naming another package is refused.
+
+Measured after the change: clean tree 6 pass / 0 fail, and the same deleted-link
+fixture now gives 2 fail.
+
+### 2026-11-14 - the npm package link joins every surface (parity pass)
+
+The package was on npm but the docs footer and nav never linked it. Both now carry the npm link (the footer line reads "installs from npm", mirroring eyestruct/freestruct), alongside GitHub. A new `test/npm-parity.test.mjs` proves the docs and landing surfaces link the published `package.json` name, so a rename or a dropped surface reds instead of shipping a package nobody can find. No version bump.
+
 ### 2026-11-13 - the /web family matrix (React 19 + Vite 8, prestruct ^1.5.0)
 
 The landing site moves onto the matrix prestruct 1.5.0 published: `react`/`react-dom` `^18.3.1 -> ^19.3.1`, `vite` `^6.4.5 -> ^8.3.7`, `@vitejs/plugin-react` `^4.7.0 -> ^6.3.0`, `prestruct` `^1.3.0 -> ^1.5.0`. The site bakes 10/10 pages with a clean audit on the new matrix.
@@ -19,6 +47,12 @@ No version bump; the repo's own landing site, not the shipped surface.
 ### 2026-11-13 - the release posts were invisible to the SEO pipeline (permalink shape)
 
 Every `docs/discussions/announcing-vX.Y.Z.md` carried a dotted, slashless permalink (`permalink: discussions/announcing-v1.4.0`). Jekyll reads the `.0` as a file extension, so it emitted the page EXTENSIONLESS on disk; freestruct's page scanner matches only `.html`/`.htm`, so the post was invisible to the entire post-build layer - no sitemap `<loc>`, no og/canonical/JSON-LD - even though it served 200. None of the five posts was in the live sitemap. The trailing-slash form (`permalink: discussions/announcing-v1.4.0/`) emits `<slug>/index.html` and is seen. All five posts now carry the slash, and the index's stale "staged for the tag" markers on 1.3.0 and 1.4.0 (both on npm) are corrected to their publish dates. Two biting tests in `test/docs-post-permalinks.test.js`: every post permalink must end with the slash, and the index must list exactly the post files. Ported from eyestruct (the same bug, fixed there first).
+
+### 2026-11-29 - the packstruct pin advances to 1.1.3, and the SPEC v1 transcript re-cuts with it
+
+The exact devDependency moves `1.1.0 -> 1.1.3` and `labs/packstruct-backfill/SPEC-v1.md` is re-transcribed byte-exact from the published npm package at the v1.1.3 release commit `32ece32f33829356eab5977484e9ef23052c9234` (the previous transcription was the v1.1.0 release commit `5e473120ed73c5a38b88644cc101be492d5dc2a2`; the original was `b0e305034c974ad133b83e3b1c3cb27094d1de46`). The v1.1.1/v1.1.2/v1.1.3 SPEC adds the two v1.2.0 memstruct profile rows (`memory`, `sync`) and the v1.3.0 relevance row (`requires` plus the skip-before-import norm); the linter changes in those releases (the deep-probe host root, the npm parity gate) move no spec text, so the transcript delta is spec-only. Every existing `specKey` stays `§2/...` and resolves verbatim against the new text - all ten checked mechanically before the bump - so no matrix row moved. `refusal-matrix.json`'s provenance SHA, the backfill README, the README pin line, the CI comment, and the pin test's SHA assert all move in the same commit; `verify-spec.mjs` confirms the transcript is byte-equal to the installed `spec/SPEC.md`, and the lint lane (9 packs, 9 modules probed, 47 ids) is clean at the new pin.
+
+This also resolves the dependabot bump that could not: dependabot could not know the pin is a byte-pinned transcript contract, so it proposed `1.1.2` with the transcript untouched and the lane correctly refused.
 
 ## [1.4.0] - 2026-11-12
 

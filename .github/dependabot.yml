@@ -17,10 +17,14 @@
 # toolchains). The github-actions ecosystem moves the SHA-pinned refs
 # (packstruct#69) without a hand-edit.
 
+# Updates target `staging`, the integration branch: a dependabot merge
+# cannot leave staging behind main and refuse the ff-sync (railyard#31).
+
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: staging
     schedule:
       interval: weekly
       day: monday
@@ -37,6 +41,7 @@ updates:
 
   - package-ecosystem: npm
     directory: /web
+    target-branch: staging
     schedule:
       interval: weekly
       day: monday
@@ -53,6 +58,7 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
+    target-branch: staging
     schedule:
       interval: weekly
       day: monday
@@ -62,3 +68,9 @@ updates:
       github-actions:
         patterns:
           - "*"
+        # Without this filter the group swallows majors too, contradicting the
+        # header: a major action bump deserves its own review. Matches the npm
+        # groups above and prestruct/freestruct.
+        update-types:
+          - minor
+          - patch

@@ -16,8 +16,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
           package-manager-cache: false
@@ -34,7 +34,7 @@ jobs:
       # The pack lane (packstruct#1 ask #1, adopted 2026-10-24; npm switch
       # 2026-10-24 once packstruct published): our shipped pack manifests are
       # linted against packstruct SPEC v1 via an EXACT devDependency
-      # ("packstruct": "1.1.0", no float - same commit -> same findings
+      # ("packstruct": "1.1.3", no float - same commit -> same findings
       # applies to the linter too). Bumping the pin is a deliberate review:
       # re-transcribe the SPEC transcript + re-derive any moved specKey in
       # the SAME commit. History: the lane ran from a GitHub clone pinned to
