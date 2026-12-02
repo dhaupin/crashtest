@@ -413,3 +413,8 @@ Every family project publishes to npm; the project's own surfaces did not always
 - **Proof.** A new npm-parity test proves each shipped surface links the published `package.json` name, so a rename or a dropped surface reds instead of shipping a package nobody can find.
 - **Battery + lint:docs green.**
 - **No version bump.**
+
+### 2026-12-02 - session: Agent time adopted
+
+- `AGENTS.md` carries the Agent time policy (railyard#125) near the top, before the layout. Prose policy, not a battery check.
+- Gates: `npm test`, `npm run check`, and `lint:docs` green.
