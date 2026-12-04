@@ -1,17 +1,21 @@
-<!-- freestruct SEO template - crashtest docs edition, now the ENGINE default
-     head set (crashtest#42): this file REPLACES the engine's built-in template
-     outright, so it must carry the FULL head set - og:title/description/url/
-     type from the page, og:image from ssr-config.yml's og.image, canonical,
-     the twitter set, and the identity JSON-LD blocks. The earlier crashtest
-     edition only carried "the layer the Jekyll layout lacked" (og:image +
-     twitter + identity); that split starved og:image behind the engine's
-     hasOg missing-only gate whenever the layout shipped its own og title
-     (observed live: the config og.image never reached ANY deployed page).
+<!-- freestruct SEO template - crashtest ENGINE edition (issue #11).
+     Trimmed-head contract (issue #3, freestruct 1.1.0): the Jekyll layout
+     emits title + description ONLY, so this template carries the WHOLE
+     engine surface the layout dropped - canonical + the og:title /
+     og:description / og:url / og:type / og:site_name set (per-page
+     placeholders). og:image ships only when the config's og.image lands
+     (documented adopter homework; the engine strips the line when empty).
+     The JSON-LD is the ENGINE edition, not the shell edition: the
+     Organization block carries the {{authorJson}} founder seam and a
+     WebSite block rides the {{searchActionJson}} seam, so a config author
+     renders a founder Person instead of the shell block's empty
+     Organization (the shape that left eyestruct founderless until
+     c81b07a). The shell-edition SoftwareApplication block is retired.
      Placeholders honored: {{pageTitle}}, {{pageDescription}}, {{pageUrl}},
      {{canonicalUrl}}, {{siteUrl}}, {{siteName}}, {{siteDescription}},
-     {{twitterUsername}}, {{twitterCard}}, {{ogImageFull}}, {{ogType}},
-     {{ogLocale}}, {{siteNameJson}}, {{siteUrlJson}}, {{siteDescriptionJson}},
-     {{authorJson}}, {{searchActionJson}}. -->
+     {{twitterCard}}, {{ogImageFull}}, {{ogType}}, {{ogLocale}},
+     {{authorJson}}, {{searchActionJson}}, {{siteNameJson}}, {{siteUrlJson}},
+     {{siteDescriptionJson}}. -->
 
 <meta name="description" content="{{pageDescription}}">
 <link rel="canonical" href="{{canonicalUrl}}">
@@ -29,11 +33,10 @@
 <meta name="twitter:card" content="{{twitterCard}}">
 <meta name="twitter:title" content="{{pageTitle}}">
 <meta name="twitter:description" content="{{pageDescription}}">
-<meta name="twitter:site" content="{{twitterUsername}}">
-<meta name="twitter:creator" content="{{twitterUsername}}">
-<meta name="twitter:image" content="{{ogImageFull}}">
 
-<!-- JSON-LD -->
+<!-- JSON-LD - engine edition (Organization + WebSite pair, {{authorJson}}
+     founder seam, {{searchActionJson}} seam empty unless the config wires a
+     search endpoint - no fake ?s= action for a pagefind modal) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,5 +56,5 @@
 }
 </script>
 
-<!-- injected by freestruct: https://github.com/dhaupin/freestruct (PINNED
-     install in the deploy workflow - never float a github:-install) -->
+<!-- injected by freestruct: https://github.com/dhaupin/crashtest (npm
+     semver pin ^1.1.0 since issue #3 - the PINNED lesson stands) -->

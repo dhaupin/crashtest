@@ -1,45 +1,68 @@
 ---
-# Jekyll layout for Crashtest docs - same shape as vant's docs.creadev.org/vant:
-# fixed header (search trigger > GitHub icon > light/dark switch > hamburger),
-# slide-out mobile sidebar, and a pagefind modal search (Cmd+K). Search requires
-# the pagefind index the docs workflow builds (see .github/workflows/docs.yml);
-# without it the modal reports the index as unavailable instead of pretending
-# to search. Light/dark switch (crashtest#23): the amber-lab palette in both
-# modes, tokens only, no-flash bootstrap; the switch comes after the GitHub
-# icon and before the menu, per the packstruct-side request.
+# Jekyll layout for YOUR docs - the site rig shape: fixed header
+# (search trigger > GitHub icon > light/dark switch > apps launcher > hamburger),
+# slide-out mobile sidebar, and a pagefind modal search (Cmd+K). Search
+# requires the pagefind index the docs workflow builds
+# (.github/workflows/docs-deploy.yml); without it the modal reports the
+# index as unavailable instead of pretending. Light/dark switch: tokens
+# only, no-flash bootstrap, the icon is the action (sun in dark), and the
+# light token block mirrors the landing site's. Replace every YOUR...
+# value; paths ride site.baseurl so one config change moves them all.
+#
+# SEO contract (issue #3, freestruct 1.1.0 precursor): the LAYOUT carries
+# title + description only (SSG-owned frontmatter facts). Canonical, OG,
+# Twitter and JSON-LD are freestruct's missing-only engine surface - the
+# baked head block is trimmed here so the engine fills the whole set and
+# its audit grades zero consumer rows. (Trim transcribed from
+# freestruct's own adapted default.html @ 4e1facc, same-day fix.)
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title | default: "Crashtest Docs" }} | Crashtest</title>
-    <meta name="description" content="{{ page.description | default: 'Crashtest: seeded, in-process adversarial QA for agent-built apps.' }}">
-    {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
-    <link rel="icon" type="image/svg+xml" href="/crashtest/icon.svg">
-    <!-- og/twitter/canonical are the freestruct engine's head seam (missing-only
-         per set). The layout used to hand-write the og set itself, which the
-         engine's hasOg rule then honored - and the config og.image (ssr-config.yml)
-         never landed on ANY page, live or local. The engine's injection is
-         per-page (og:title/description/url off the page), plus og:image/
-         canonical/JSON-LD - one owner, no hand-synced second head. (#42) -->
+    <title>{{ page.title | default: site.title }} | {{ site.title }}</title>
+    <meta name="description" content="{{ page.description | default: 'Your site: plain two-sentence description.' }}">
+    {%- if page.noindex %}<meta name="robots" content="noindex">{% endif -%}
+    <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/icon.svg">
     <meta name="color-scheme" content="light dark">
     <style>
         :root {
-            --paper: #16130f; --surface: #100d0a; --raised: #201912;
-            --ink: #ece3d4; --ink-soft: #a3968a; --ink-light: #94867a; /* was #7a6f63: 3.78:1 on the footer bg fails WCAG AA (4.5:1 needed) - #94867a clears it at 5.25:1 (Lighthouse color-contrast) */
-            --accent: #dfa14f; --moss: #7db691; --err: #e07752;
-            --line: #3a2e21; --code-bg: #14100c;
+            --paper: #0a1113; --surface: #0f191c; --raised: #152126; /* petrol night (#18) - the base tokens ARE the petrol scheme, the family default */
+            --ink: #e3eaec; --ink-soft: #8ba3aa; --ink-light: #8ba3aa; /* tune BOTH toward AA on YOUR footer bg - crashtest ran 3.78:1 and it failed */
+            --accent: #8894f4; --accent-deep: #6d7bdc; --moss: #35c38e; --err: #eb7162;
+            --line: #1b2c31; --code-bg: #071013;
             --header-height: 54px; --sidebar-width: 240px;
         }
-        /* Light mode: the same amber-lab identity, ink on pale warm paper
+        /* Light mode: the same identity, sea-ink on pale sea paper
            (matches the landing site's html[data-theme="light"] tokens). */
         html[data-theme="light"] {
-            --paper: #f4f0e9; --surface: #ffffff; --raised: #ebe3d5;
-            --ink: #241a10; --ink-soft: #6b5d4c; --ink-light: #6f614e;
-            --accent: #8a5a17; --moss: #2e7d4f; --err: #b4472c;
-            --line: #ddd1c0; --code-bg: #ece4d5;
+            --paper: #edf3f2; --surface: #ffffff; --raised: #e2ecea;
+            --ink: #0e171b; --ink-soft: #5b7078; --ink-light: #5b7078;
+            --accent: #4353c9; --accent-deep: #3342ac; --moss: #178f62; --err: #b24c3d;
+            --line: #d3e0de; --code-bg: #e1ece9;
         }
+        /* Paint schemes (issue #20) - the same presets the landing shell ships,
+           mirrored here so the two surfaces agree. Petrol is the default (the
+           blocks above); each scheme overrides only its identity tokens, and
+           the light half is a [data-scheme][data-theme="light"] block so light
+           always wins in every scheme (specificity, same as web/src/styles.css). */
+        html[data-scheme="golden"], html[data-scheme="jade"] {
+            --paper: #121011; --surface: #181515; --raised: #211b19;
+            --ink: #ece6df; --ink-soft: #a89c92; --ink-light: #a89c92;
+            --moss: #8fbe6f; --err: #e2665b;
+            --line: #2b2521; --code-bg: #0d0b0a;
+        }
+        html[data-scheme="golden"][data-theme="light"], html[data-scheme="jade"][data-theme="light"] {
+            --paper: #f6f1e7; --surface: #ffffff; --raised: #eae2d2;
+            --ink: #1c1712; --ink-soft: #6b6055; --ink-light: #6b6055;
+            --moss: #567a26; --err: #b04a34;
+            --line: #e0d6c3; --code-bg: #efe8d8;
+        }
+        html[data-scheme="golden"] { --accent: #f0b458; --accent-deep: #d9962c; }
+        html[data-scheme="golden"][data-theme="light"] { --accent: #a06a0c; --accent-deep: #7d5310; }
+        html[data-scheme="jade"] { --accent: #45cf83; --accent-deep: #2fae68; }
+        html[data-scheme="jade"][data-theme="light"] { --accent: #197a4c; --accent-deep: #115c39; }
         * { margin: 0; box-sizing: border-box; }
         html { background: var(--paper); color-scheme: dark; }
         html[data-theme="light"] { color-scheme: light; }
@@ -55,20 +78,40 @@
         .header-brand { display: flex; align-items: center; gap: 8px; text-decoration: none;
             color: var(--ink); font-weight: 800; letter-spacing: .02em; font-size: 17px; }
         .header-brand:hover { text-decoration: none; }
-        .brand-crash { color: var(--accent); }
+        .brand-accent { color: var(--accent); }
         .header-brand .docs-tag { color: var(--ink-soft); font-size: 11px; font-weight: 400; }
         .header-right { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+        /* The launcher sits immediately LEFT of the menu trigger, always. */
+        .header-right .apps-menu { order: 1; }
+        .header-right .hamburger { order: 2; }
         .header-btn { background: none; border: 1px solid transparent; color: var(--ink);
             padding: 8px; cursor: pointer; border-radius: 6px; transition: background .2s;
             display: flex; align-items: center; justify-content: center; }
         .header-btn:hover { background: var(--raised); }
         .header-btn svg { width: 18px; height: 18px; display: block; }
+        /* The suite launcher (the docs surface): the header's app switcher,
+           immediately left of the menu trigger. The include carries its own
+           pane CSS; these rules only make it read as a header button. */
+        .header-right .apps-menu__toggle { border: none; padding: 8px; color: var(--ink); }
+        .header-right .apps-menu__toggle:hover { background: var(--raised); color: var(--accent); }
+        .header-right .apps-menu__pane { top: calc(100% + 10px); }
         .search-trigger { border: 1px solid var(--line); width: auto; padding: 6px 10px;
             gap: 8px; color: var(--ink-light); font: inherit; font-size: 12.5px; }
         .search-trigger:hover { color: var(--ink); border-color: var(--ink-soft); }
         .search-key { border: 1px solid var(--line); border-radius: 4px;
             padding: 0 5px; font-size: 10.5px; line-height: 16px; }
         .theme-switch svg { width: 18px; height: 18px; display: block; }
+        /* Paint-scheme picker (issue #20): rides beside the light/dark switch,
+           a native <select> the shell re-colors via tokens. */
+        .scheme-switch { appearance: none; background: none; border: 1px solid transparent;
+            border-radius: 6px; color: var(--ink-soft); cursor: pointer;
+            font: inherit; font-size: 12.5px; padding: 6px 22px 6px 8px;
+            background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                              linear-gradient(135deg, currentColor 50%, transparent 50%);
+            background-position: right 10px center, right 6px center;
+            background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; }
+        .scheme-switch:hover { color: var(--accent); border-color: var(--line); }
+        .scheme-switch option { color: var(--ink); background: var(--surface); }
         /* Sun shows in dark mode (click = go light); moon in light mode
            (click = go dark) - the icon is the ACTION, not the state (the
            agreed struct-family convention, crashtest#26). Both icons always
@@ -97,6 +140,8 @@
         .sidebar-nav a:hover { color: var(--ink); background: var(--raised); text-decoration: none; }
         .sidebar-nav a.active { color: var(--accent); background: var(--raised);
             border-left-color: var(--accent); }
+        .sidebar .scheme-switch { width: calc(100% - 32px); margin: 0 16px;
+            background-color: var(--raised); border-color: var(--line); }
 
         /* Main content */
         .main { margin-left: var(--sidebar-width); margin-top: var(--header-height);
@@ -113,26 +158,38 @@
             border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13px;
             line-height: 1.6; margin: 14px 0; }
         pre code { background: none; border: none; padding: 0; }
-        /* Rouge token colors - the output of kramdown/rouge is <div class="highlight">
-           wrapping token spans that carried NO color until now (every code block
-           rendered monochrome). Same vocabulary and palette as the landing
-           site's token block (web/src/styles.css), all riding the theme tokens
-           so the light theme re-tunes every token with no extra override. */
-        .highlight .k, .highlight .kd, .highlight .kr, .highlight .kc { color: var(--accent); }
-        .highlight .s, .highlight .s1, .highlight .s2 { color: var(--moss); }
+        /* --accent-deep rides the token block BOTH themes (freestruct adapted
+           same): the Rouge .no/.mi/.mf/.mh rules below referenced it while
+           :root never declared it - two raw-highlight token classes rendered
+           colorless before the shorthand landed. */
+        /* Rouge token colors - kramdown/rouge wraps tokens in <div class="highlight">
+           spans that carried NO color until the rig adoption landed the first
+           six rules (2026-10); code blocks on bash-heavy pages still rendered
+           ~monochrome because Rouge's emitted vocabulary (nb/nf/nv/sb/se...) is
+           wider than that. This block is the FULL common vocabulary, all riding
+           the theme tokens so the light theme re-tunes every token with no
+           extra override (transcribed from prestruct@c915760). */
+        .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp,
+        .highlight .kr, .highlight .kc, .highlight .kv, .highlight .nc,
+        .highlight .nd { color: var(--accent); }
+        .highlight .nb, .highlight .nv { color: var(--accent); }
+        .highlight .nf, .highlight .fm { color: var(--accent-deep); }
+        .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb,
+        .highlight .se, .highlight .ss, .highlight .sd, .highlight .sx,
+        .highlight .si { color: var(--moss); }
         .highlight .no, .highlight .mi, .highlight .mf, .highlight .mh { color: var(--accent-deep); }
-        .highlight .nt, .highlight .ge { color: var(--err); }
+        .highlight .gi { color: var(--moss); }
+        .highlight .nt, .highlight .ge, .highlight .gd { color: var(--err); }
         .highlight .gp, .highlight .gh { color: var(--ink-soft); font-weight: 600; }
-        .highlight .c, .highlight .c1, .highlight .cm, .highlight .cd { color: var(--ink-soft); font-style: italic; }
+        .highlight .c, .highlight .c1, .highlight .cm, .highlight .cd,
+        .highlight .cs, .highlight .ch { color: var(--ink-soft); font-style: italic; }
         blockquote { margin: 0 0 14px; padding: 12px 18px; color: var(--ink-soft);
             border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; }
-        /* Mobile table guard (crashtest#41, eyestruct 138fda9 worked
-           example): a wide kramdown table used to pin the WHOLE page to its
-           min-content width - the H1 rendered as "erence" on a phone.
-           display:block + overflow-x:auto scrolls the table in its own
-           box and leaves the page alone; nowrap on cell code keeps
-           tokens intact while prose wraps. Composes with the landing
-           site's .table-wrap pattern (web/src/styles.css). */
+        /* Mobile table guard (#13): a wide kramdown table (signature columns,
+           long inline code) pinned the WHOLE page to its min-content width on
+           a phone - the H1 clipped, the nav clipped, the table bled off-view.
+           display:block + overflow-x:auto makes the table scroll in its own
+           box; the page never moves (transcribed from eyestruct@138fda9). */
         table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 14px 0;
             display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         table td code { white-space: nowrap; }
@@ -143,10 +200,6 @@
         .doc-footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
             color: var(--ink-light); font-size: 13px; }
         .doc-footer a { color: var(--ink-soft); }
-
-        .crosslinks { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1.25rem;
-            color: var(--ink-soft); font-size: .92rem; }
-        .crosslinks a { color: var(--accent); }
 
         /* Search modal (vant shape) */
         .search-modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 1000;
@@ -180,20 +233,23 @@
         }
     </style>
     <script>
-        // Theme bootstrap (before first paint): the default tokens are light,
-        // so only a persisted dark theme needs flipping. Keep the key and
-        // the palette in sync with the toggle handler below.
+        // Theme + paint-scheme bootstrap (before first paint): the default
+        // tokens are light/petrol, so a persisted dark theme and/or a persisted
+        // scheme need applying here. Keep the keys in sync with the toggle
+        // handlers below and with the landing shell (web/src/theme.js).
         try {
+            var s = localStorage.getItem('{{ site.scheme_key }}');
+            if (s && s !== 'petrol') document.documentElement.dataset.scheme = s;
             document.documentElement.dataset.theme =
-                localStorage.getItem('crashtest-theme') === 'dark' ? 'dark' : 'light';
+                localStorage.getItem('{{ site.theme_key }}') === 'dark' ? 'dark' : 'light';
         } catch (e) {}
     </script>
 </head>
 <body>
     <header class="header">
-        <a href="/crashtest/" class="header-brand">
-            <img src="/crashtest/icon.svg" alt="" class="brand-logo" aria-hidden="true">
-            <span><span class="brand-crash">crash</span>test</span>
+        <a href="{{ site.baseurl }}/" class="header-brand">
+            <img src="{{ site.baseurl }}/icon.svg" alt="" class="brand-logo" aria-hidden="true">
+            <span><span class="brand-accent">{{ site.brand_accent }}</span>{{ site.brand_rest }}</span>
             <span class="docs-tag">docs</span>
         </a>
         <div class="header-right">
@@ -201,13 +257,14 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
                 <span class="search-key">Ctrl K</span>
             </button>
-            <a href="https://github.com/dhaupin/crashtest" class="header-btn" aria-label="GitHub" target="_blank" rel="noopener">
+            <a href="{{ site.repo }}" class="header-btn" aria-label="{{ site.title }} on GitHub" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
             </a>
             <button type="button" class="header-btn theme-switch" id="themeSwitch" aria-label="Toggle light/dark mode">
                 <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
             </button>
+            {% include apps-menu.html %}
             <button class="header-btn hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
             </button>
@@ -228,23 +285,32 @@
                     {%- assign i_path = item.url | remove: '.html' | replace: '/', '' -%}
                     {%- assign p_path = page.url | remove: 'index.html' | replace: '/', '' -%}
                   {%- endunless -%}
-                <li><a href="{{ item.url }}"
+                {%- assign item_href = item.url -%}
+                {%- unless external %}{%- assign item_href = site.baseurl | append: item.url -%}{%- endunless -%}
+                <li><a href="{{ item_href }}"
                        {%- if external %} target="_blank" rel="noopener"{% else %}{% if p_path != '' and p_path contains i_path %} class="active"{% endif %}{% endif %}>{{ item.title }}</a></li>
                 {% endfor %}
             </ul>
         </div>
         {% endfor %}
+        <div class="sidebar-section">
+            <div class="sidebar-title">Appearance</div>
+            <select class="scheme-switch" id="schemeSwitch" aria-label="Paint scheme">
+                <option value="petrol">petrol</option>
+                <option value="golden">golden</option>
+                <option value="jade">jade</option>
+            </select>
+        </div>
     </aside>
 
     <main class="main">
         {{ content }}
         <div class="doc-footer">
-            Crashtest is <a href="https://github.com/dhaupin/crashtest">open source</a> -
-            installs from <a href="https://www.npmjs.com/package/crashtest">npm</a> -
-            site <a href="https://crashtest.creadev.org/">crashtest.creadev.org</a> -
-            <a href="https://crashtest.creadev.org/terms">terms</a> -
-            <a href="https://crashtest.creadev.org/privacy">privacy</a> -
-            made by <a href="https://creadev.org" target="_blank">Rook @ Creadev.org</a>
+            © {{ site.time | date: "%Y" }} <a href="{{ site.org_url }}" target="_blank" rel="noopener">{{ site.org_name }}</a>
+            <a href="{{ site.site_url }}/terms">Terms</a>
+            <a href="{{ site.site_url }}/privacy">Privacy</a>
+            {% if site.npm_url %}<a href="{{ site.npm_url }}" target="_blank" rel="noopener">npm</a>{% endif %}
+            <a href="{{ site.site_url }}">Web</a>
         </div>
     </main>
 
@@ -260,12 +326,22 @@
          static <script src> classic tag throws "Cannot use 'import.meta' outside
          a module" (pagefind 1.5.x contains import.meta) on every page. -->
     <script>
-    // Theme switch (amber-lab palette in both modes; see the CSS tokens).
+    // Theme switch (shared palette in both modes; see the CSS tokens).
     document.getElementById('themeSwitch').addEventListener('click', function () {
         var el = document.documentElement;
         var next = el.dataset.theme === 'light' ? 'dark' : 'light';
         el.dataset.theme = next;
-        try { localStorage.setItem('crashtest-theme', next); } catch (e) {}
+        try { localStorage.setItem('{{ site.theme_key }}', next); } catch (e) {}
+    });
+
+    // Paint-scheme picker (issue #20). Petrol is the default (no attribute).
+    var schemeSwitch = document.getElementById('schemeSwitch');
+    schemeSwitch.value = document.documentElement.dataset.scheme || 'petrol';
+    schemeSwitch.addEventListener('change', function () {
+        var el = document.documentElement;
+        if (this.value === 'petrol') delete el.dataset.scheme;
+        else el.dataset.scheme = this.value;
+        try { localStorage.setItem('{{ site.scheme_key }}', this.value); } catch (e) {}
     });
 
     // Sidebar (vant shape)
@@ -290,7 +366,7 @@
         if (q.length < 2) { searchResults.innerHTML = ''; return; }
         searchResults.innerHTML = '<div class="search-empty">Searching for "' + q + '"...</div>';
         try {
-            var pagefind = await import('/crashtest/pagefind/pagefind.js');
+            var pagefind = await import('{{ site.baseurl }}/pagefind/pagefind.js');
             await pagefind.init();
             var resp = await pagefind.search(q);
             if (resp.results.length === 0) {
