@@ -1,22 +1,17 @@
 import { Link } from 'react-router-dom'
-import { NAV_ITEMS, FOOTER_EXTRAS } from './navItems.js'
+import site from '../site.js'
 
+/** The ONE footer: copyright + org, terms/privacy, npm, and the docs crosslink. */
 export default function Footer() {
+  const year = new Date().getFullYear()
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
-        <span>🛡 crashtest - the fake transport is the product</span>
-        {NAV_ITEMS
-          .filter(i => ['Docs', 'GitHub', 'npm'].includes(i.label))
-          .map(i => (
-            <a key={i.label} href={i.href} target="_blank" rel="noreferrer">{i.label}</a>
-          ))}
-        {FOOTER_EXTRAS.map(i => (
-          i.href.startsWith('/')
-            ? <Link key={i.label} to={i.href}>{i.label}</Link>
-            : <a key={i.label} href={i.href} target="_blank" rel="noreferrer">{i.label}</a>
-        ))}
-        <span>- Made by <a href="https://creadev.org" target="_blank" rel="noopener" className="madeby">Rook @ Creadev.org</a></span>
+        <span>© {year} <a href={site.org.url} target="_blank" rel="noopener">{site.org.name}</a></span>
+        <Link to="/terms">Terms</Link>
+        <Link to="/privacy">Privacy</Link>
+        {site.npm && <a href={site.npm} target="_blank" rel="noopener">npm</a>}
+        <a href={site.docs.url} target="_blank" rel="noopener">Docs</a>
       </div>
     </footer>
   )

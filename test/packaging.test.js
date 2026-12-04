@@ -42,7 +42,8 @@ function dryRunFiles() {
     cwd: REPO, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, env: npmEnv(),
   });
   const parsed = JSON.parse(out);
-  return parsed.flatMap((pkg) => pkg.files.map((f) => f.path));
+  const pkgs = Array.isArray(parsed) ? parsed : Object.values(parsed).filter((v) => v && Array.isArray(v.files));
+  return pkgs.flatMap((pkg) => pkg.files.map((f) => f.path));
 }
 
 const files = dryRunFiles();

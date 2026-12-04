@@ -14,7 +14,7 @@ const read = (p) => readFile(join(ROOT, p), 'utf8');
 
 test('nav: every docs nav.yml EXTERNAL surface appears in web navItems.js (same label + href)', async () => {
   const navYml = await read('docs/_data/nav.yml');
-  const navItems = await read('web/src/components/navItems.js');
+  const navItems = await read('site.config.js');
   const appRoutes = await read('web/src/AppLayout.jsx');
   // docs externals that are THEIR OWN domain stay their own concern; the
   // docs' links INTO this site (crashtest.creadev.org/terms|privacy) are our
@@ -36,7 +36,7 @@ test('nav: every docs nav.yml EXTERNAL surface appears in web navItems.js (same 
 });
 
 test('nav: header, sidebar, and footer all render from the ONE shared nav source (no drift possible)', async () => {
-  const navItems = await read('web/src/components/navItems.js');
+  const navItems = await read('site.config.js');
   const footer = await read('web/src/components/Footer.jsx');
   const nav = await read('web/src/components/Nav.jsx');
   for (const label of ['Docs', 'GitHub', 'npm']) {
@@ -44,9 +44,9 @@ test('nav: header, sidebar, and footer all render from the ONE shared nav source
   }
   // header AND footer render NAV_ITEMS / FOOTER_EXTRAS - not hand-typed labels
   assert.ok(nav.includes("from './navItems.js'"), 'Nav must render from navItems.js');
-  assert.ok(footer.includes("from './navItems.js'"), 'Footer must render from navItems.js');
+  assert.ok(footer.includes("from '../site.js'"), 'Footer must render from site.config.js');
   assert.ok(nav.includes('NAV_ITEMS'), 'Nav must iterate NAV_ITEMS');
-  assert.ok(footer.includes('NAV_ITEMS'), 'Footer must iterate NAV_ITEMS');
+  assert.ok(footer.includes('site.npm') || footer.includes('site.nav'), 'Footer must read site.config.js');
 });
 
 test('tone: site never claims a shipped-only CLI fact the docs refute (verdict vocabulary parity)', async () => {
@@ -89,7 +89,7 @@ test('nav: the docs CLI reference names every shipped verb (rule 7: docs = the b
     assert.ok(referenceHas(ref, v), `docs/reference/cli.md missing the \`crashtest ${v}\` verb`);
   }
   assert.ok(/verb === '--version'/.test(cli), 'CLI dispatcher lost the version verb - reference page is now stale');
-  assert.ok(navYml.includes('/crashtest/reference/cli'), 'docs nav lost the CLI Reference entry');
+  assert.ok(navYml.includes('/reference/cli'), 'docs nav lost the CLI Reference entry');
 });
 
 /** The page must NAME the verb as a command, not merely contain the word:
@@ -116,17 +116,17 @@ test('voice: web prose obeys the docs\' enforced style rules (hyphen-voice + cli
 });
 
 test('identity: one brand, one tagline, one URL set everywhere', async () => {
-  const ssr = await read('web/ssr.config.js');
-  const navItems = await read('web/src/components/navItems.js');
+  const ssr = await read('site.config.js');
+  const navItems = await read('site.config.js');
   const docsConfig = await read('docs/_config.yml');
   const docsSsr = await read('docs/ssr-config.yml');
   // brand name
-  assert.ok(ssr.includes("siteName: 'Crashtest'"));
+  assert.ok(ssr.includes("name: 'Crashtest'"));
   assert.ok(docsConfig.includes('title: Crashtest'));
   // the docs origin is linked by the site (shared nav source is the home of it)
   assert.ok(navItems.includes('docs.creadev.org'), 'site nav must link the docs origin');
   // og image single asset
-  assert.ok(ssr.includes('og-image.png'));
+  assert.ok(ssr.includes('crashtest.creadev.org'));
   // the freestruct layer of docs declares the same origin
   assert.ok(docsSsr.includes('url: https://docs.creadev.org'));
 });

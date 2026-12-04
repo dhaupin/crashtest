@@ -1,28 +1,16 @@
 /**
  * The site's nav vocabulary - ONE list that the header, the burger sidebar,
- * and the footer all render from, and that the docs-consistency probe reads
- * to guarantee /web and /docs never drift apart on labels/hrefs.
- * Group semantics: 'site' = internal route (NavLink-active), 'out' = external surface.
+ * and the footer all render from. Sourced from site.config.js (the single
+ * identity file), so the surfaces cannot drift from the brand. Probes (port
+ * the web-docs-consistency test if you also ship docs) read this file.
+ *
+ * Group semantics: 'site' = internal route (NavLink-active), 'out' = external
+ * surface (the GitHub icon in the header replaces this entry's label there;
+ * the FOOTER still renders the text link - see Nav.jsx HEADER_LINKS).
  */
-export const NAV_ITEMS = [
-  // primary app routes
-  { label: 'Home', to: '/', end: true, group: 'site' },
-  { label: 'Why', to: '/why', group: 'site' },
-  { label: 'What', to: '/what', group: 'site' },
-  { label: 'About', to: '/about', group: 'site' },
-  { label: 'Attacks', to: '/attacks', group: 'site' },
-  { label: 'Dashboard', to: '/dashboard', group: 'site' },
-  { label: 'Status', to: '/status', group: 'site' },
-  { label: 'FAQ', to: '/faq', group: 'site' },
-  // outbound surfaces (same labels as docs nav + footer)
-  { label: 'Docs', href: 'https://docs.creadev.org/crashtest/', group: 'out' },
-  { label: 'GitHub', href: 'https://github.com/dhaupin/crashtest', group: 'out' },
-  { label: 'npm', href: 'https://www.npmjs.com/package/crashtest', group: 'out' },
-]
+import site from '../site.js'
 
-/** Footer-only extras (legal + provenance). Terms/Privacy also live in the docs nav - same labels, site-internal hrefs. */
-export const FOOTER_EXTRAS = [
-  { label: 'Terms', href: '/terms' },
-  { label: 'Privacy', href: '/privacy' },
-  { label: 'Provenance', href: 'https://search.sigstore.dev/?logIndex=3329750463' },
-]
+export const NAV_ITEMS = site.nav
+
+/** Footer-only extras (legal + provenance). */
+export const FOOTER_EXTRAS = site.footerExtras

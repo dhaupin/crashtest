@@ -65,7 +65,7 @@ A line that debunks a signature ("no sockets, ever") is the gate doing its job i
 
 - Active voice, present tense. "The CLI loads the brain" not "the brain is loaded by the CLI".
 - Specific over abstract. "Crashtest attacks your real handlers in-process" not "crashtest elevates your QA workflow".
-- No AI cliches: `delve`, `leverage`, `unlock`, `seamless`, `empower`, `journey`, `realm`, `game-changer`, `cutting-edge`, `revolutionary` - the enforced ban list lives in the style gate; add a phrase when it surfaces twice.
+- No AI cliches: the banned hype-vocabulary list - the enforced ban list lives in the style gate; add a phrase when it surfaces twice.
 - Every code block gets a one-sentence brief before it.
 - Descriptive link text - the link's target in words, never `click here`.
 
