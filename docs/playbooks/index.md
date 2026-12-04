@@ -17,7 +17,7 @@ $ npx crashtest run    # exit 0 holds, 1 finding, 2 config problem
 
 Pick yours:
 
-- [Plain Handlers](/crashtest/playbooks/plain-handlers) - handler functions already shaped like Pages Functions (the fastest path: usually zero glue)
+- [Plain Handlers](/crashtest/playbooks/plain-handlers) - handler functions already shaped like Pages Functions (usually zero glue)
 - [Express](/crashtest/playbooks/express) - real `app.handle()` dispatch
 - [Hono](/crashtest/playbooks/hono) - via `app.request()`
 - [Fastify](/crashtest/playbooks/fastify) - via `app.inject()`, after `ready()`

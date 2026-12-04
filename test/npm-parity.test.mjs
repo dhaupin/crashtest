@@ -33,7 +33,7 @@ const NPM = `https://www.npmjs.com/package/${pkg.name}`
 const REQUIRED = [
   'docs/_layouts/default.html',
   'docs/_data/nav.yml',
-  'web/src/components/navItems.js',
+  'site.config.js',
 ]
 
 const LITERAL = /https:\/\/www\.npmjs\.com\/package\/([a-z0-9@/_.-]+)/gi

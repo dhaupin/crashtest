@@ -20,9 +20,9 @@ Each attack returns one of four verdicts:
 | Verdict | Meaning |
 |---|---|
 | 🛡 **REFUSED** | Your handler did the right thing - denied, validated, constrained |
-| ⚡ **EXPLOITED** | A real weakness - CI fails on finding this for the first time |
-| 🔒 **BOUNDED** | A known, accepted risk with a named owner and an explicit bound |
-| ✅ **PASSED** | The safe path was exercised and HELD end to end - evidence, never a finding |
+| **EXPLOITED** | A real weakness - CI fails on finding this for the first time |
+| **BOUNDED** | A known, accepted risk with a named owner and an explicit bound |
+| **PASSED** | The safe path was exercised and HELD end to end - evidence, never a finding |
 
 ## Where to go
 

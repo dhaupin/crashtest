@@ -247,7 +247,7 @@ test('teeth: sitemap-truth-audit DERIVES its route vocabulary from navItems.js, 
   // derived vocabulary, not a frozen route enumeration.
   const attacks = (await import(new URL('../packs/public/crashtest-site/attacks.js', import.meta.url))).default.attacks;
   const sitemap = attacks.find((a) => a.name === 'sitemap-truth-audit');
-  const navSrc = await readFile(new URL('../web/src/components/navItems.js', import.meta.url), 'utf8');
+  const navSrc = await readFile(new URL('../site.config.js', import.meta.url), 'utf8');
   const declaredLocs = [...navSrc.matchAll(/(?:to|href):\s*'([^']+)'/g)]
     .map((m) => m[1])
     .filter((h) => h.startsWith('/') && !h.startsWith('//'));

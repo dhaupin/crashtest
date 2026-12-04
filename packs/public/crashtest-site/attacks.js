@@ -231,10 +231,10 @@ export default {
         // navItems.js (the ONE list the header, sidebar and footer all
         // render from). A hand-copied route list drifts the moment a page
         // ships - exactly the second-truth class this pack polices.
-        const navSrc = await readFile(join(WEB_ROOT, 'src', 'components', 'navItems.js'), 'utf8')
+        const navSrc = await readFile(join(WEB_ROOT, '..', 'site.config.js'), 'utf8')
           .catch(() => null);
         if (!navSrc) {
-          return { verdict: 'EXPLOITED', detail: 'web/src/components/navItems.js unreadable from this run root - the sitemap oracle refuses to guess the route vocabulary (fail at cause, never drift)' };
+          return { verdict: 'EXPLOITED', detail: 'site.config.js unreadable from this run root - the sitemap oracle refuses to guess the route vocabulary (fail at cause, never drift)' };
         }
         const declared = new Set();
         for (const m of navSrc.matchAll(/(?:to|href):\s*'([^']+)'/g)) {
