@@ -1,92 +1,88 @@
-# {{ site.name }} docs nav (freestruct menu layer format - same as vant's).
+# Crashtest docs nav (freestruct menu layer format - same as vant's).
 # URLs are /crashtest/<permalink>.
 
 - title: Getting Started
   items:
   - title: Overview
-    url: '/crashtest/getting-started/'
+    url: '/getting-started/'
   - title: Why
-    url: '/crashtest/why'
+    url: '/why'
   - title: What
-    url: '/crashtest/what'
+    url: '/what'
   - title: Quick Start
-    url: '/crashtest/getting-started/quick-start'
+    url: '/getting-started/quick-start'
   - title: Installation
-    url: '/crashtest/getting-started/install'
+    url: '/getting-started/install'
   - title: Configuration
-    url: '/crashtest/getting-started/config'
+    url: '/getting-started/config'
 
 - title: Playbooks
   items:
   - title: Overview
-    url: '/crashtest/playbooks/'
+    url: '/playbooks/'
   - title: Plain Handlers
-    url: '/crashtest/playbooks/plain-handlers'
+    url: '/playbooks/plain-handlers'
   - title: Express
-    url: '/crashtest/playbooks/express'
+    url: '/playbooks/express'
   - title: Hono
-    url: '/crashtest/playbooks/hono'
+    url: '/playbooks/hono'
   - title: Fastify
-    url: '/crashtest/playbooks/fastify'
+    url: '/playbooks/fastify'
   - title: Raw Node Servers
-    url: '/crashtest/playbooks/raw-node'
+    url: '/playbooks/raw-node'
   - title: CI Gate (GitHub Action)
-    url: '/crashtest/playbooks/github-action'
+    url: '/playbooks/github-action'
   - title: Run Roots & Recipes
-    url: '/crashtest/playbooks/run-roots'
+    url: '/playbooks/run-roots'
   - title: WordPress (v0.3 spike)
-    url: '/crashtest/playbooks/wordpress'
+    url: '/playbooks/wordpress'
 
 - title: Reference
   items:
   - title: The Attack Catalog
-    url: '/crashtest/reference/attacks'
+    url: '/reference/attacks'
   - title: CLI Reference
-    url: '/crashtest/reference/cli'
+    url: '/reference/cli'
   - title: The Hardening Ledger
-    url: '/crashtest/reference/ledger'
+    url: '/reference/ledger'
   - title: Exit Rules
-    url: '/crashtest/reference/exit-rules'
+    url: '/reference/exit-rules'
   - title: The CI Battery
-    url: '/crashtest/reference/ci'
+    url: '/reference/ci'
   - title: Scenario Packs
-    url: '/crashtest/reference/packs'
+    url: '/reference/packs'
   - title: Family Status
-    url: '/crashtest/reference/status'
+    url: '/reference/status'
   - title: The Scenario Contract
-    url: '/crashtest/reference/scenario-contract'
+    url: '/reference/scenario-contract'
   - title: Plugins
-    url: '/crashtest/reference/plugins'
+    url: '/reference/plugins'
   - title: Builder Presets
-    url: '/crashtest/reference/presets'
+    url: '/reference/presets'
   - title: Module Plans
-    url: '/crashtest/reference/module-plan'
+    url: '/reference/module-plan'
 
 - title: About
   items:
-  - title: About {{ site.name }}
-    url: '/crashtest/about'
+  - title: About
+    url: '/about'
   - title: Principles
-    url: '/crashtest/about/principles'
+    url: '/about/principles'
   - title: Voice & Style
-    url: '/crashtest/about/style'
+    url: '/about/style'
   - title: Release Posts
-    url: '/crashtest/discussions'
+    url: '/discussions'
   - title: Announcing v1.0.0
-    url: '/crashtest/discussions/announcing-v1.0.0'
+    url: '/discussions/announcing-v1.0.0'
   - title: Announcing v1.1.0
-    url: '/crashtest/discussions/announcing-v1.1.0'
+    url: '/discussions/announcing-v1.1.0'
   - title: Announcing v1.3.0
-    url: '/crashtest/discussions/announcing-v1.3.0'
+    url: '/discussions/announcing-v1.3.0'
   - title: Announcing v1.2.0
-    url: '/crashtest/discussions/announcing-v1.2.0'
+    url: '/discussions/announcing-v1.2.0'
   - title: Announcing v1.4.0
-    url: '/crashtest/discussions/announcing-v1.4.0'
+    url: '/discussions/announcing-v1.4.0'
   - title: Site Terms
-    url: '{{ site.url }}/terms'
+    url: '/terms'
   - title: Site Privacy
-    url: '{{ site.url }}/privacy'
-  - title: npm
-    url: '{{ site.npm_url }}'
-  - title: GitHub
-    url: '{{ site.repo }}'
+    url: '/privacy'
