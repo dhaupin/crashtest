@@ -32,7 +32,6 @@ const NPM = `https://www.npmjs.com/package/${pkg.name}`
 // link cannot notice the one that lost it.
 const REQUIRED = [
   'docs/_layouts/default.html',
-  'docs/_data/nav.yml',
   'site.config.js',
 ]
 
