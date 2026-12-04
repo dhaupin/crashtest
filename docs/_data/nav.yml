@@ -4,61 +4,61 @@
 - title: Getting Started
   items:
   - title: Overview
-    url: '/crashtest/getting-started/
-  - title: Why {{ site.name }}
-    url: '/crashtest/why
-  - title: What {{ site.name }} is
-    url: '/crashtest/what
+    url: '/crashtest/getting-started/'
+  - title: Why
+    url: '/crashtest/why'
+  - title: What
+    url: '/crashtest/what'
   - title: Quick Start
-    url: '/crashtest/getting-started/quick-start
+    url: '/crashtest/getting-started/quick-start'
   - title: Installation
-    url: '/crashtest/getting-started/install
+    url: '/crashtest/getting-started/install'
   - title: Configuration
-    url: '/crashtest/getting-started/config
+    url: '/crashtest/getting-started/config'
 
 - title: Playbooks
   items:
   - title: Overview
-    url: '/crashtest/playbooks/
+    url: '/crashtest/playbooks/'
   - title: Plain Handlers
-    url: '/crashtest/playbooks/plain-handlers
+    url: '/crashtest/playbooks/plain-handlers'
   - title: Express
-    url: '/crashtest/playbooks/express
+    url: '/crashtest/playbooks/express'
   - title: Hono
-    url: '/crashtest/playbooks/hono
+    url: '/crashtest/playbooks/hono'
   - title: Fastify
-    url: '/crashtest/playbooks/fastify
+    url: '/crashtest/playbooks/fastify'
   - title: Raw Node Servers
-    url: '/crashtest/playbooks/raw-node
+    url: '/crashtest/playbooks/raw-node'
   - title: CI Gate (GitHub Action)
-    url: '/crashtest/playbooks/github-action
+    url: '/crashtest/playbooks/github-action'
   - title: Run Roots & Recipes
-    url: '/crashtest/playbooks/run-roots
+    url: '/crashtest/playbooks/run-roots'
   - title: WordPress (v0.3 spike)
-    url: '/crashtest/playbooks/wordpress
+    url: '/crashtest/playbooks/wordpress'
 
 - title: Reference
   items:
   - title: The Attack Catalog
-    url: '/crashtest/reference/attacks
+    url: '/crashtest/reference/attacks'
   - title: CLI Reference
-    url: '/crashtest/reference/cli
+    url: '/crashtest/reference/cli'
   - title: The Hardening Ledger
-    url: '/crashtest/reference/ledger
+    url: '/crashtest/reference/ledger'
   - title: Exit Rules
-    url: '/crashtest/reference/exit-rules
+    url: '/crashtest/reference/exit-rules'
   - title: The CI Battery
-    url: '/crashtest/reference/ci
+    url: '/crashtest/reference/ci'
   - title: Scenario Packs
-    url: '/crashtest/reference/packs
+    url: '/crashtest/reference/packs'
   - title: Family Status
-    url: '/crashtest/reference/status
+    url: '/crashtest/reference/status'
   - title: The Scenario Contract
-    url: '/crashtest/reference/scenario-contract
+    url: '/crashtest/reference/scenario-contract'
   - title: Plugins
-    url: '/crashtest/reference/plugins
+    url: '/crashtest/reference/plugins'
   - title: Builder Presets
-    url: '/crashtest/reference/presets
+    url: '/crashtest/reference/presets'
   - title: Module Plans
     url: '/crashtest/reference/module-plan'
 
@@ -67,21 +67,21 @@
   - title: About {{ site.name }}
     url: '/crashtest/about'
   - title: Principles
-    url: '/crashtest/about/principles
+    url: '/crashtest/about/principles'
   - title: Voice & Style
-    url: '/crashtest/about/style
+    url: '/crashtest/about/style'
   - title: Release Posts
-    url: '/crashtest/discussions
+    url: '/crashtest/discussions'
   - title: Announcing v1.0.0
-    url: '/crashtest/discussions/announcing-v1.0.0
+    url: '/crashtest/discussions/announcing-v1.0.0'
   - title: Announcing v1.1.0
-    url: '/crashtest/discussions/announcing-v1.1.0
+    url: '/crashtest/discussions/announcing-v1.1.0'
   - title: Announcing v1.3.0
-    url: '/crashtest/discussions/announcing-v1.3.0
+    url: '/crashtest/discussions/announcing-v1.3.0'
   - title: Announcing v1.2.0
-    url: '/crashtest/discussions/announcing-v1.2.0
+    url: '/crashtest/discussions/announcing-v1.2.0'
   - title: Announcing v1.4.0
-    url: '/crashtest/discussions/announcing-v1.4.0
+    url: '/crashtest/discussions/announcing-v1.4.0'
   - title: Site Terms
     url: '{{ site.url }}/terms'
   - title: Site Privacy
