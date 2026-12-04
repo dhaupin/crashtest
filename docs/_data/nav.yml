@@ -4,84 +4,84 @@
 - title: Getting Started
   items:
   - title: Overview
-    url: '{{ site.baseurl }}/getting-started/
+    url: '/crashtest/getting-started/
   - title: Why {{ site.name }}
-    url: '{{ site.baseurl }}/why
+    url: '/crashtest/why
   - title: What {{ site.name }} is
-    url: '{{ site.baseurl }}/what
+    url: '/crashtest/what
   - title: Quick Start
-    url: '{{ site.baseurl }}/getting-started/quick-start
+    url: '/crashtest/getting-started/quick-start
   - title: Installation
-    url: '{{ site.baseurl }}/getting-started/install
+    url: '/crashtest/getting-started/install
   - title: Configuration
-    url: '{{ site.baseurl }}/getting-started/config
+    url: '/crashtest/getting-started/config
 
 - title: Playbooks
   items:
   - title: Overview
-    url: '{{ site.baseurl }}/playbooks/
+    url: '/crashtest/playbooks/
   - title: Plain Handlers
-    url: '{{ site.baseurl }}/playbooks/plain-handlers
+    url: '/crashtest/playbooks/plain-handlers
   - title: Express
-    url: '{{ site.baseurl }}/playbooks/express
+    url: '/crashtest/playbooks/express
   - title: Hono
-    url: '{{ site.baseurl }}/playbooks/hono
+    url: '/crashtest/playbooks/hono
   - title: Fastify
-    url: '{{ site.baseurl }}/playbooks/fastify
+    url: '/crashtest/playbooks/fastify
   - title: Raw Node Servers
-    url: '{{ site.baseurl }}/playbooks/raw-node
+    url: '/crashtest/playbooks/raw-node
   - title: CI Gate (GitHub Action)
-    url: '{{ site.baseurl }}/playbooks/github-action
+    url: '/crashtest/playbooks/github-action
   - title: Run Roots & Recipes
-    url: '{{ site.baseurl }}/playbooks/run-roots
+    url: '/crashtest/playbooks/run-roots
   - title: WordPress (v0.3 spike)
-    url: '{{ site.baseurl }}/playbooks/wordpress
+    url: '/crashtest/playbooks/wordpress
 
 - title: Reference
   items:
   - title: The Attack Catalog
-    url: '{{ site.baseurl }}/reference/attacks
+    url: '/crashtest/reference/attacks
   - title: CLI Reference
-    url: '{{ site.baseurl }}/reference/cli
+    url: '/crashtest/reference/cli
   - title: The Hardening Ledger
-    url: '{{ site.baseurl }}/reference/ledger
+    url: '/crashtest/reference/ledger
   - title: Exit Rules
-    url: '{{ site.baseurl }}/reference/exit-rules
+    url: '/crashtest/reference/exit-rules
   - title: The CI Battery
-    url: '{{ site.baseurl }}/reference/ci
+    url: '/crashtest/reference/ci
   - title: Scenario Packs
-    url: '{{ site.baseurl }}/reference/packs
+    url: '/crashtest/reference/packs
   - title: Family Status
-    url: '{{ site.baseurl }}/reference/status
+    url: '/crashtest/reference/status
   - title: The Scenario Contract
-    url: '{{ site.baseurl }}/reference/scenario-contract
+    url: '/crashtest/reference/scenario-contract
   - title: Plugins
-    url: '{{ site.baseurl }}/reference/plugins
+    url: '/crashtest/reference/plugins
   - title: Builder Presets
-    url: '{{ site.baseurl }}/reference/presets
+    url: '/crashtest/reference/presets
   - title: Module Plans
-    url: '{{ site.baseurl }}/reference/module-plan'
+    url: '/crashtest/reference/module-plan'
 
 - title: About
   items:
   - title: About {{ site.name }}
-    url: '{{ site.baseurl }}/about'
+    url: '/crashtest/about'
   - title: Principles
-    url: '{{ site.baseurl }}/about/principles
+    url: '/crashtest/about/principles
   - title: Voice & Style
-    url: '{{ site.baseurl }}/about/style
+    url: '/crashtest/about/style
   - title: Release Posts
-    url: '{{ site.baseurl }}/discussions
+    url: '/crashtest/discussions
   - title: Announcing v1.0.0
-    url: '{{ site.baseurl }}/discussions/announcing-v1.0.0
+    url: '/crashtest/discussions/announcing-v1.0.0
   - title: Announcing v1.1.0
-    url: '{{ site.baseurl }}/discussions/announcing-v1.1.0
+    url: '/crashtest/discussions/announcing-v1.1.0
   - title: Announcing v1.3.0
-    url: '{{ site.baseurl }}/discussions/announcing-v1.3.0
+    url: '/crashtest/discussions/announcing-v1.3.0
   - title: Announcing v1.2.0
-    url: '{{ site.baseurl }}/discussions/announcing-v1.2.0
+    url: '/crashtest/discussions/announcing-v1.2.0
   - title: Announcing v1.4.0
-    url: '{{ site.baseurl }}/discussions/announcing-v1.4.0
+    url: '/crashtest/discussions/announcing-v1.4.0
   - title: Site Terms
     url: '{{ site.url }}/terms'
   - title: Site Privacy
