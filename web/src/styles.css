@@ -499,3 +499,21 @@ table.attacks td .why { color: var(--ink-soft); font-size: 12.5px; }
 .dash-plan-chip.is-arming { color: var(--err);  border-color: var(--err); }
 .dash-plan-chip.is-skip   { color: var(--ink-soft); }
 .dash-plan-chip.is-unknown { color: var(--err); border-color: var(--err); }
+
+/* Bestiary parchment (the civic bestiary palette): warm paper, ember accent. */
+html[data-scheme="bestiary"] {
+  --paper: #12100e; --surface: #1a1714; --raised: #241f1b;
+  --ink: #ece5d9; --ink-soft: #a2978a;
+  --accent: #e0715c; --accent-deep: #c0553f; --accent-contrast: #14100d;
+  --moss: #8fbe6f; --err: #e2665b;
+  --line: #2e2823; --code-bg: #0b0908;
+  --nav-bg: rgba(18, 16, 14, 0.88);
+}
+html[data-scheme="bestiary"][data-theme="light"] {
+  --paper: #f4efe6; --surface: #fffdf8; --raised: #eae2d4;
+  --ink: #1b1512; --ink-soft: #6b6055;
+  --accent: #8f2d24; --accent-deep: #6f221b; --accent-contrast: #f7f2e9;
+  --moss: #567a26; --err: #b04a34;
+  --line: #ddd3c2; --code-bg: #efe8d8;
+  --nav-bg: rgba(244, 239, 230, 0.88);
+}

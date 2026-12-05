@@ -53,7 +53,8 @@
       var paper = {
         petrol: { dark: '#0a1113', light: '#edf3f2' },
         golden: { dark: '#121011', light: '#f6f1e7' },
-        jade:   { dark: '#121011', light: '#f6f1e7' }
+        jade:   { dark: '#121011', light: '#f6f1e7' },
+        bestiary: { dark: '#12100e', light: '#f4efe6' }
       }
       var scheme = localStorage.getItem('site-paint-scheme') || 'petrol'
       if (paper[scheme] && scheme !== 'petrol') document.documentElement.dataset.scheme = scheme
