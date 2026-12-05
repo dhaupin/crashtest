@@ -115,10 +115,10 @@ body {
 }
 .nav-inner { display: flex; align-items: center; gap: 22px; height: 56px; }
 .nav-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-/* The launcher sits to the RIGHT of the menu trigger, always. Explicit order
+/* The launcher sits to the LEFT of the menu trigger, always. Explicit order
    so a markup reshuffle cannot flip the pair. */
-.nav-right .nav-burger { order: 1; }
-.nav-right .apps-menu { order: 2; }
+.nav-right .apps-menu { order: 1; }
+.nav-right .nav-burger { order: 2; }
 .nav-icon {
   display: flex; align-items: center; justify-content: center;
   background: none; border: none; border-radius: 6px; color: var(--ink-soft);
