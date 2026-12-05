@@ -63,6 +63,21 @@
         html[data-scheme="golden"][data-theme="light"] { --accent: #a06a0c; --accent-deep: #7d5310; }
         html[data-scheme="jade"] { --accent: #45cf83; --accent-deep: #2fae68; }
         html[data-scheme="jade"][data-theme="light"] { --accent: #197a4c; --accent-deep: #115c39; }
+        /* Bestiary parchment (the civic bestiary palette): warm paper, ember accent. */
+        html[data-scheme="bestiary"] {
+            --paper: #12100e; --surface: #1a1714; --raised: #241f1b;
+            --ink: #ece5d9; --ink-soft: #a2978a; --ink-light: #a2978a;
+            --accent: #e0715c; --accent-deep: #c0553f;
+            --moss: #8fbe6f; --err: #e2665b;
+            --line: #2e2823; --code-bg: #0b0908;
+        }
+        html[data-scheme="bestiary"][data-theme="light"] {
+            --paper: #f4efe6; --surface: #fffdf8; --raised: #eae2d4;
+            --ink: #1b1512; --ink-soft: #6b6055; --ink-light: #6b6055;
+            --accent: #8f2d24; --accent-deep: #6f221b;
+            --moss: #567a26; --err: #b04a34;
+            --line: #ddd3c2; --code-bg: #efe8d8;
+        }
         * { margin: 0; box-sizing: border-box; }
         html { background: var(--paper); color-scheme: dark; }
         html[data-theme="light"] { color-scheme: light; }
@@ -299,6 +314,7 @@
                 <option value="petrol">petrol</option>
                 <option value="golden">golden</option>
                 <option value="jade">jade</option>
+                <option value="bestiary">bestiary</option>
             </select>
         </div>
     </aside>
