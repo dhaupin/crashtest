@@ -21,7 +21,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title | default: site.title }} | {{ site.title }}</title>
+    <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
     <meta name="description" content="{{ page.description | default: 'Your site: plain two-sentence description.' }}">
     {%- if page.noindex %}<meta name="robots" content="noindex">{% endif -%}
     <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/icon.svg">
@@ -204,7 +204,7 @@
            long inline code) pinned the WHOLE page to its min-content width on
            a phone - the H1 clipped, the nav clipped, the table bled off-view.
            display:block + overflow-x:auto makes the table scroll in its own
-           box; the page never moves (transcribed from eyestruct@138fda9). */
+           box; the page never moves (transcribed from the family shell). */
         table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 14px 0;
             display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         table td code { white-space: nowrap; }
@@ -253,10 +253,10 @@
         // scheme need applying here. Keep the keys in sync with the toggle
         // handlers below and with the landing shell (web/src/theme.js).
         try {
-            var s = localStorage.getItem('{{ site.scheme_key }}');
+            var s = localStorage.getItem('{{ site.scheme_key }}') || '{{ site.default_scheme }}';
             if (s && s !== 'petrol') document.documentElement.dataset.scheme = s;
-            document.documentElement.dataset.theme =
-                localStorage.getItem('{{ site.theme_key }}') === 'dark' ? 'dark' : 'light';
+            var t = localStorage.getItem('{{ site.theme_key }}') || '{{ site.default_mode }}';
+            document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
         } catch (e) {}
     </script>
 </head>
@@ -350,9 +350,9 @@
         try { localStorage.setItem('{{ site.theme_key }}', next); } catch (e) {}
     });
 
-    // Paint-scheme picker (issue #20). Petrol is the default (no attribute).
+    // Paint-scheme picker (issue #20). The site default comes from _config.yml.
     var schemeSwitch = document.getElementById('schemeSwitch');
-    schemeSwitch.value = document.documentElement.dataset.scheme || 'petrol';
+    schemeSwitch.value = document.documentElement.dataset.scheme || '{{ site.default_scheme }}';
     schemeSwitch.addEventListener('change', function () {
         var el = document.documentElement;
         if (this.value === 'petrol') delete el.dataset.scheme;
