@@ -35,8 +35,8 @@
     "node": ">=18.17"
   },
   "devDependencies": {
-    "coreforge": "1.1.6",
-    "packstruct": "1.1.4"
+    "coreforge": "1.3.2",
+    "packstruct": "1.1.5"
   },
   "scripts": {
     "prepublishOnly": "npm test && npm run check",
