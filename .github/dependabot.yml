@@ -17,14 +17,21 @@
 # toolchains). The github-actions ecosystem moves the SHA-pinned refs
 # (packstruct#69) without a hand-edit.
 
-# Updates target `staging`, the integration branch: a dependabot merge
-# cannot leave staging behind main and refuse the ff-sync (railyard#31).
+# Every ecosystem targets the default branch (main). An earlier revision targeted
+# staging, on the theory that an update should pass the full suite there before
+# promotion. That cannot work: staging is a fast-forward mirror of main
+# (staging-ff-sync.yml), so a PR merged into staging puts staging ahead of main
+# and the mirror job fails with a non-fast-forward rejection. That is exactly
+# what happened on 2026-12-12: five dependabot PRs (#155, #157, #158, #160 and a
+# docs one) landed on staging, main sat without them, and the mirror job stayed
+# red until a promotion PR recovered them. Merging to main is the normal state -
+# the mirror fast-forwards on the same push - and validation comes from the pull
+# request's own CI (the docs build now runs on pull requests too).
 
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    target-branch: staging
     schedule:
       interval: weekly
       day: monday
@@ -41,7 +48,6 @@ updates:
 
   - package-ecosystem: npm
     directory: /web
-    target-branch: staging
     schedule:
       interval: weekly
       day: monday
@@ -58,7 +64,6 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: staging
     schedule:
       interval: weekly
       day: monday
