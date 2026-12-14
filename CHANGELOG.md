@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) - sections head `## [ver
 
 ## [Unreleased]
 
+### Changed: the shell is coreforge 1.7.0, and its CLI reference moved to `shell-cli/`
+
+- `coreforge update` took 1.6.0 -> 1.7.0. The shell's CLI reference no longer claims `cli/` - that path belongs to the site's own page - so it ships at `docs/shell-cli.md` (`shell-cli/`). This tree had never edited the shell's copy, and the update moved it (`moved: docs/cli.md -> docs/shell-cli.md`). The tree's own CLI page stays at `docs/reference/cli.md`.
+- `docs/theme.md` took the shell's new wording; the site-side difference was a stale `version:` line.
+- Receipts: `npm run check` green - battery, docs frontmatter/links/style, action pins, prestruct pins, catalog sync.
+
 ### Changed (2026-12-14)
 
 - **The shell is coreforge 1.5.1 (was 1.1.6).** `coreforge update` took four minor cuts at once: the current docs shell (layout, apps menu, landing components), the resolved theme pack, `docs/assets/site.css` as the site's own stylesheet seam, `docs/theme.md`, and the shell's CLI reference. Census `forked` -> `template`, `doctor` 23 gates 0 fails, build PASS.
