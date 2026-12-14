@@ -50,7 +50,7 @@ apps:
     blurb: "One semantic tree, two lanes: the same named, role-tagged nodes serve a human on a screen reader and a machine agent, with one event stream."
   - name: Prestruct
     url: https://prestruct.creadev.org
-    blurb: "Build-time prerendering and structured-data injection: one index.html per route, one sitemap."
+    blurb: "Build-time prerendering and structured-data injection: one baked page per route, one sitemap."
   - name: Freestruct
     url: https://freestruct.creadev.org
     blurb: "The after-build SEO layer: runs and injects over the baked output, basePath aware."

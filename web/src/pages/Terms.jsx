@@ -7,7 +7,7 @@ export default function Terms() {
     <section className="section" style={{ paddingTop: 56 }}>
       <div className="wrap legal">
         <p className="eyebrow">Plain language, no theater</p>
-        <h2>Terms of Use</h2>
+        <h1>Terms of Use</h1>
         <p className="sub">Web version 2026-10-20 - the long-form lives in the <a href="https://github.com/dhaupin/crashtest">repo</a>.</p>
 
         <h3>What this tool is for</h3>
@@ -23,7 +23,7 @@ export default function Terms() {
         <h3>What it is not for</h3>
         <ul>
           <li><strong>Systems you don't own</strong> - no testing code, servers, or services belonging to other people</li>
-          <li><strong>Anything malicious or illegal</strong> - by design the tool targets code, not people, and we mean that literally</li>
+          <li><strong>Anything malicious or illegal</strong> - by design the tool targets code, not people, and we mean it</li>
           <li><strong>Tooling attacks against third parties</strong> - if it isn't your repo, it isn't your target</li>
           <li><strong>Merch or exploit development</strong> - findings belong in fixes, not showcase weaponization</li>
         </ul>
@@ -65,7 +65,7 @@ export default function Terms() {
         </p>
 
         <p style={{ marginTop: 26 }}>
-          <Link to="/" className="btn btn-ghost">Back to the harness</Link>
+          <Link to="/" className="btn btn-ghost">Back to the home page</Link>
         </p>
 
         <p className="legal-family">

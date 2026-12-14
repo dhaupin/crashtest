@@ -25,7 +25,7 @@ export default function What() {
             One CLI, <span className="accent">a seeded attack suite.</span>
           </h1>
           <p className="lede">
-            Crashtest is a command-line test runner with a security harness.
+            Crashtest is a command-line test runner with a seeded attack suite.
             Point it at your handlers, and it fires seeded attacks in your own
             Node process, then writes a hardening ledger.
           </p>

@@ -108,7 +108,7 @@ export default {
     { id: "govstruct", name: "Govstruct", url: "https://govstruct.creadev.org", blurb: "The controller layer: one manifest of members, one render surface per shape, one doctor that verifies suite truth." },
     { id: "memstruct", name: "Memstruct", url: "https://memstruct.creadev.org", blurb: "The memory interchange: one record format and one merge contract, so any two memory systems exchange memory without a rewrite." },
     { id: "gamestruct", name: "Gamestruct", url: "https://gamestruct.creadev.org", blurb: "One semantic tree, two lanes: the same named, role-tagged nodes serve a human on a screen reader and a machine agent, with one event stream." },
-    { id: "prestruct", name: "Prestruct", url: "https://prestruct.creadev.org", blurb: "Build-time prerendering and structured-data injection: one index.html per route, one sitemap." },
+    { id: "prestruct", name: "Prestruct", url: "https://prestruct.creadev.org", blurb: "Build-time prerendering and structured-data injection: one baked page per route, one sitemap." },
     { id: "freestruct", name: "Freestruct", url: "https://freestruct.creadev.org", blurb: "The after-build SEO layer: runs and injects over the baked output, basePath aware." },
     { id: "gistory", name: "Gistory", url: "https://gistory.creadev.org", blurb: "The prompt keeper and the prototype factory: staging trees plus the ferry that lands proven blocks." },
     { id: "stegoframe", name: "Stegoframe", url: "https://stegoframe.creadev.org", blurb: "A steganography frame for carrying payloads inside images." },
@@ -132,7 +132,7 @@ export default {
       changefreq: 'monthly',
       meta: {
         title: 'Crashtest - adversarial QA for agent-built apps',
-        description: 'Crashtest drives a seeded, in-process attack suite against real server handlers and produces a hardening ledger that CI fails on regressions - no sockets, no redeploy loop.',
+        description: 'Crashtest drives a seeded, in-process attack suite against real handlers and writes a hardening ledger CI fails on regressions - no sockets, no redeploy.',
       },
     },
     {
@@ -150,7 +150,7 @@ export default {
       changefreq: 'monthly',
       meta: {
         title: 'What | Crashtest',
-        description: 'A CLI that fires 52 seeded attacks across 14 modules at your real handlers in-process, returns REFUSED / EXPLOITED / BOUNDED / PASSED, and writes a committed ledger your CI gates.',
+        description: 'A CLI that fires 52 seeded attacks across 14 modules at your real handlers in-process, then writes a committed ledger your CI gates.',
       },
     },
     {
@@ -168,7 +168,7 @@ export default {
       changefreq: 'monthly',
       meta: {
         title: 'Attack catalog | Crashtest',
-        description: 'Every shipped crashtest scenario module and attack: auth spoof matrices, prototype pollution, burst walls, id-collision aliasing, volume economics - and real findings they produced.',
+        description: 'Every shipped scenario module and attack: auth spoof matrices, prototype pollution, burst walls, id-collision aliasing, volume economics.',
       },
     },
     {
@@ -177,7 +177,7 @@ export default {
       changefreq: 'weekly',
       meta: {
         title: 'Ledger dashboard | Crashtest',
-        description: 'Render any crashtest ledger or run: the section 7 CI gate verdict, findings by module, cost economics - computed in your browser with the CLI\'s own rule, no backend.',
+        description: 'Render any crashtest ledger or run: the CI gate verdict, findings by module, cost economics - computed in your browser, no backend.',
       },
     },
     {
@@ -186,7 +186,7 @@ export default {
       changefreq: 'weekly',
       meta: {
         title: 'Family status | Crashtest',
-        description: 'The family-status@1 dialect: every struct-family member serves its committed-ledger verdicts at /status.json, generated on every web build, and reads the others with the same schema.',
+        description: 'The family-status@1 dialect: every struct-family member serves committed-ledger verdicts at /status.json and reads the others the same way.',
       },
     },
     {
@@ -195,7 +195,7 @@ export default {
       changefreq: 'monthly',
       meta: {
         title: 'FAQ | Crashtest',
-        description: 'Crashtest FAQ: what it does, safety on real code, how it differs from pentest and SAST tools, the ledger and CI exit contract, BOUNDED accepted risks, self-contained packs that travel across repos, builder presets for Lovable/Bolt/Replit exports, framework support.',
+        description: 'Crashtest FAQ: what it does, safety on real code, how it differs from pentest and SAST tools, the ledger and CI exit contract, BOUNDED risks.',
       },
     },
     {
@@ -224,7 +224,7 @@ export default {
   notFound: {
     heading: 'Route not declared',
     body: "Like an undeclared route in a crashtest run, this URL isn't on the manifest.",
-    primaryCta: { label: 'Back to the harness', href: '/' },
+    primaryCta: { label: 'Back to the home page', href: '/' },
   },
   profile: '',
   mount: {
