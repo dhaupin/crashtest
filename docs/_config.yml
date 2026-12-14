@@ -9,6 +9,7 @@ description: "Seeded, in-process adversarial QA for agent-built apps: real handl
 # Identity the layout renders (docs/_layouts/default.html reads these; the
 # brand census gate keeps the layout from hardcoding any of them).
 repo: https://github.com/dhaupin/crashtest
+edit_url: https://github.com/dhaupin/crashtest/edit/main/docs
 npm_url: https://www.npmjs.com/package/crashtest
 brand_accent: Crash
 brand_rest: test
@@ -37,7 +38,7 @@ apps:
     blurb: Deterministic look and diff over the rendered surface, with committed visual memory in labs/.eyes/.
   - name: Poststruct
     url: https://poststruct.creadev.org
-    blurb: "Audit over what actually shipped: baked HTML, links, i18n, and feeds, plus the family voice module."
+    blurb: "Audit over what shipped: baked HTML, links, i18n, and feeds, plus the family voice module."
   - name: Govstruct
     url: https://govstruct.creadev.org
     blurb: "The controller layer: one manifest of members, one render surface per shape, one doctor that verifies suite truth."
@@ -61,7 +62,7 @@ apps:
     blurb: A steganography frame for carrying payloads inside images.
   - name: Audithole
     url: https://audithole.creadev.org
-    blurb: "A hole to drop an audit through: inspect what a build actually shipped."
+    blurb: "A hole to drop an audit through: inspect what a build shipped."
   - name: Migrare
     url: https://migrare.creadev.org
     blurb: "A migration tool, parked: the work is on hold and the rebrand is deferred, so it stays a status, not a removal."
@@ -85,6 +86,7 @@ theme_key: site-theme
 scheme_key: site-paint-scheme
 default_mode: light
 default_scheme: petrol
+schemes: [bestiary, golden, jade, petrol]
 
 markdown: kramdown
 highlighter: rouge

@@ -6,6 +6,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/) - sections head `## [ver
 
 ## [Unreleased]
 
+### Changed (2026-12-14)
+
+- **The shell is coreforge 1.5.1 (was 1.1.6).** `coreforge update` took four minor cuts at once: the current docs shell (layout, apps menu, landing components), the resolved theme pack, `docs/assets/site.css` as the site's own stylesheet seam, `docs/theme.md`, and the shell's CLI reference. Census `forked` -> `template`, `doctor` 23 gates 0 fails, build PASS.
+
+  The 1.5 entry points import site-owned page registries that `update` cannot seed, so `web/src/pages/routes.jsx` (this site's ten routes), `pages/layout.jsx`, `pages/shell.jsx`, `pages/nav.js`, `pages/seo.js` and `web/src/pages.css` are authored here. The dashboard's three controls now carry `className="control"`, because the 1.5 forms gate refuses a control that never opts into the shell's styling.
+
+### Fixed: the nav parity test read the old route table
+
+`test/web-docs-consistency.test.js` proved the docs nav's own-site links resolve as app routes by scanning `web/src/AppLayout.jsx` for `path="/terms"`. Since 1.5 the shell renders `siteRoutes` from `web/src/pages/routes.jsx`, so the literal paths moved and the probe failed on a tree with no defect. It now reads both surfaces and accepts either shape.
 ### Changed (2026-12-02)
 
 - **Agent time is a house rule.** `AGENTS.md` carries the maintainer policy near the top: stop when done, stop when stuck, spend budget on understanding, leave the trail. It is prose policy, not a battery check (railyard#125).
