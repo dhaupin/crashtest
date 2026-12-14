@@ -1,15 +1,15 @@
 ---
 permalink: theme/
-version: 1.5.0
 layout: default
 title: The theme and its primitives
 description: The token scales, the primitives that consume them, and the gates that refuse a literal.
 nav_order: 3
+version: 1.4.0
 ---
 
 # The theme and its primitives
 
-The theme is a contract, not a mood board. One pack declares the values, the primitives consume them by name, and a gate refuses a layout that writes a value itself. Every class below is documented with the values it reads - if a class is not good enough to document here, it is not good enough to ship.
+The theme is a contract, not a mood board. One pack declares the values, the primitives consume them by name, and a gate refuses a layout that writes a value itself. A site that renders a live style guide of every class below is holding itself to the only acceptance test that matters: if a class is not good enough to put there, it is not good enough to ship.
 
 ## The scales
 
