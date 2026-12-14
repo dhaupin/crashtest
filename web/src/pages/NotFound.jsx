@@ -6,7 +6,7 @@ export default function NotFound() {
       <div className="wrap">
         <h1>Route not declared</h1>
         <p>Like an undeclared route in a crashtest run, this URL isn&apos;t on the manifest.</p>
-        <Link to="/" className="btn btn-primary">Back to the harness</Link>
+        <Link to="/" className="btn btn-primary">Back to the home page</Link>
       </div>
     </section>
   )

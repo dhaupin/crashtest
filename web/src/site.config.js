@@ -172,7 +172,7 @@ const site = {
       "id": "prestruct",
       "name": "Prestruct",
       "url": "https://prestruct.creadev.org",
-      "blurb": "Build-time prerendering and structured-data injection: one index.html per route, one sitemap."
+      "blurb": "Build-time prerendering and structured-data injection: one baked page per route, one sitemap."
     },
     {
       "id": "freestruct",
@@ -242,7 +242,7 @@ const site = {
       "changefreq": "monthly",
       "meta": {
         "title": "Crashtest - adversarial QA for agent-built apps",
-        "description": "Crashtest drives a seeded, in-process attack suite against real server handlers and produces a hardening ledger that CI fails on regressions - no sockets, no redeploy loop."
+        "description": "Crashtest drives a seeded, in-process attack suite against real handlers and writes a hardening ledger CI fails on regressions - no sockets, no redeploy."
       }
     },
     {
@@ -260,7 +260,7 @@ const site = {
       "changefreq": "monthly",
       "meta": {
         "title": "What | Crashtest",
-        "description": "A CLI that fires 52 seeded attacks across 14 modules at your real handlers in-process, returns REFUSED / EXPLOITED / BOUNDED / PASSED, and writes a committed ledger your CI gates."
+        "description": "A CLI that fires 52 seeded attacks across 14 modules at your real handlers in-process, then writes a committed ledger your CI gates."
       }
     },
     {
@@ -278,7 +278,7 @@ const site = {
       "changefreq": "monthly",
       "meta": {
         "title": "Attack catalog | Crashtest",
-        "description": "Every shipped crashtest scenario module and attack: auth spoof matrices, prototype pollution, burst walls, id-collision aliasing, volume economics - and real findings they produced."
+        "description": "Every shipped scenario module and attack: auth spoof matrices, prototype pollution, burst walls, id-collision aliasing, volume economics."
       }
     },
     {
@@ -287,7 +287,7 @@ const site = {
       "changefreq": "weekly",
       "meta": {
         "title": "Ledger dashboard | Crashtest",
-        "description": "Render any crashtest ledger or run: the section 7 CI gate verdict, findings by module, cost economics - computed in your browser with the CLI's own rule, no backend."
+        "description": "Render any crashtest ledger or run: the CI gate verdict, findings by module, cost economics - computed in your browser, no backend."
       }
     },
     {
@@ -296,7 +296,7 @@ const site = {
       "changefreq": "weekly",
       "meta": {
         "title": "Family status | Crashtest",
-        "description": "The family-status@1 dialect: every struct-family member serves its committed-ledger verdicts at /status.json, generated on every web build, and reads the others with the same schema."
+        "description": "The family-status@1 dialect: every struct-family member serves committed-ledger verdicts at /status.json and reads the others the same way."
       }
     },
     {
@@ -305,7 +305,7 @@ const site = {
       "changefreq": "monthly",
       "meta": {
         "title": "FAQ | Crashtest",
-        "description": "Crashtest FAQ: what it does, safety on real code, how it differs from pentest and SAST tools, the ledger and CI exit contract, BOUNDED accepted risks, self-contained packs that travel across repos, builder presets for Lovable/Bolt/Replit exports, framework support."
+        "description": "Crashtest FAQ: what it does, safety on real code, how it differs from pentest and SAST tools, the ledger and CI exit contract, BOUNDED risks."
       }
     },
     {
@@ -331,7 +331,7 @@ const site = {
     "heading": "Route not declared",
     "body": "Like an undeclared route in a crashtest run, this URL isn't on the manifest.",
     "primaryCta": {
-      "label": "Back to the harness",
+      "label": "Back to the home page",
       "href": "/"
     }
   },
