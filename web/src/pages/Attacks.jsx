@@ -106,7 +106,7 @@ const MODULES = [
     mod: 'race',
     attacks: [
       ['double-submit-idempotency', 'N concurrent POSTs with the SAME idempotency key must land exactly one side effect - two acknowledged charges or an uncaught same-key throw (a storage wall the wire never shaped) is the double-charge class; one row + shaped 409s holds', 'read-then-insert with an await gap (TOCTOU)'],
-      ['concurrent-write-lost-update', 'Two concurrent field-split writers must both survive: after both land, every submitted field is present in the store - a record holding only the last writer (or a writer lost to an uncaught conflict) is the silent stomp', 'whole-record writes that replace what a concurrent writer just stored'],
+      ['concurrent-write-lost-update', 'Two concurrent field-split writers must both survive: after both land, every submitted field is present in the store - a record holding only the last writer (or a writer lost to an uncaught conflict) is the silent stomp', 'whole-record writes that replace what a concurrent writer had stored'],
     ],
   },
   {
@@ -149,7 +149,7 @@ export default function Attacks() {
     <section className="section" style={{ paddingTop: 56 }}>
       <div className="wrap">
         <p className="eyebrow">Scenario catalog / v1.2</p>
-        <h2>All shipped attacks</h2>
+        <h1>All shipped attacks</h1>
         <p className="sub">
           Drop extra modules into <code>labs/scenarios/</code> (or any dir via config
           <code> scenarioDirs</code>); each returns REFUSED, EXPLOITED, BOUNDED, or PASSED. BOUNDED requires an owner+bound or it demotes to EXPLOITED - loud, per the PRD principle. PASSED grades a safe-path probe: positive evidence, never a finding (v1.2.0).
@@ -180,7 +180,7 @@ export default function Attacks() {
           repo-bound. Every pack also carries a self-audit fixture
           (<code>packs/public/&lt;pack&gt;/test/fixtures/run.mjs</code>) that
           pins each pack's documented shape - discovered and run 9/9 by{' '}
-          <a href="https://github.com/dhaupin/crashtest/blob/main/test/pack-fixtures.test.js" target="_blank" rel="noreferrer">test/pack-fixtures.test.js</a>.
+          <a href="https://github.com/dhaupin/crashtest/blob/main/test/pack-fixtures.test.js" target="_blank" rel="noreferrer"><code>test/pack-fixtures.test.js</code></a>.
           Same verdicts, same ledger, still zero sockets.
         </p>
         <div className="table-wrap">
@@ -194,7 +194,7 @@ export default function Attacks() {
                   <td><code>{p.name}</code></td>
                   <td>{p.attacks}</td>
                   <td><span className="what">{p.arming}</span></td>
-                  <td><a href={`https://github.com/dhaupin/crashtest/blob/main/packs/public/${p.dir}/test/fixtures/run.mjs`} target="_blank" rel="noreferrer">run.mjs</a></td>
+                  <td><a href={`https://github.com/dhaupin/crashtest/blob/main/packs/public/${p.dir}/test/fixtures/run.mjs`} target="_blank" rel="noreferrer"><code>run.mjs</code></a></td>
                   <td><a href={`https://github.com/dhaupin/crashtest/blob/main/${p.pin}`} target="_blank" rel="noreferrer"><code>{p.pin}</code></a></td>
                 </tr>
               ))}
@@ -207,18 +207,18 @@ export default function Attacks() {
             Every pack's oracles are graded by their own teeth: <code>wp-money-shapes</code>'s
             three verdicts plus the envelope-shape law (a "kind: post" envelope can never
             ride the wire) and an armed stub-WP grade are pinned in{' '}
-            <a href="https://github.com/dhaupin/crashtest/blob/main/test/wp-money-shapes.test.js" target="_blank" rel="noreferrer">test/wp-money-shapes.test.js</a>{' '}
-            and <a href="https://github.com/dhaupin/crashtest/blob/main/test/wp-roles.test.js" target="_blank" rel="noreferrer">test/wp-roles.test.js</a> (whose stock smoke exercises
+            <a href="https://github.com/dhaupin/crashtest/blob/main/test/wp-money-shapes.test.js" target="_blank" rel="noreferrer"><code>test/wp-money-shapes.test.js</code></a>{' '}
+            and <a href="https://github.com/dhaupin/crashtest/blob/main/test/wp-roles.test.js" target="_blank" rel="noreferrer"><code>test/wp-roles.test.js</code></a> (whose stock smoke exercises
             <code>wp-stock-smoke</code> against the stub WP root); <code>cve-feed</code>'s
             snapshot shape, its 27-row budget and its token-boundary grammar are pinned in{' '}
-            <a href="https://github.com/dhaupin/crashtest/blob/main/test/cve-feed.test.js" target="_blank" rel="noreferrer">test/cve-feed.test.js</a> and{' '}
-            <a href="https://github.com/dhaupin/crashtest/blob/main/test/cve-feed-roundtrip.test.js" target="_blank" rel="noreferrer">test/cve-feed-roundtrip.test.js</a>;{' '}
+            <a href="https://github.com/dhaupin/crashtest/blob/main/test/cve-feed.test.js" target="_blank" rel="noreferrer"><code>test/cve-feed.test.js</code></a> and{' '}
+            <a href="https://github.com/dhaupin/crashtest/blob/main/test/cve-feed-roundtrip.test.js" target="_blank" rel="noreferrer"><code>test/cve-feed-roundtrip.test.js</code></a>;{' '}
             <code>qs-shapes</code>, <code>vite-dev-shapes</code> and{' '}
             <code>next-middleware-shapes</code> each carry differential-oracle teeth in their
             own test file, and the self-site lane is graded by{' '}
-            <a href="https://github.com/dhaupin/crashtest/blob/main/test/site-pack.test.js" target="_blank" rel="noreferrer">test/site-pack.test.js</a>.
+            <a href="https://github.com/dhaupin/crashtest/blob/main/test/site-pack.test.js" target="_blank" rel="noreferrer"><code>test/site-pack.test.js</code></a>.
             The tarball-shape pins (what ships, what stays repo-bound) live in{' '}
-            <a href="https://github.com/dhaupin/crashtest/blob/main/test/packaging.test.js" target="_blank" rel="noreferrer">test/packaging.test.js</a>.
+            <a href="https://github.com/dhaupin/crashtest/blob/main/test/packaging.test.js" target="_blank" rel="noreferrer"><code>test/packaging.test.js</code></a>.
           </p>
         </details>
         <details className="dash-faq">
