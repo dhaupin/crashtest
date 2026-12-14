@@ -108,8 +108,7 @@ function GateBanner({ gate }) {
   ].filter(Boolean)
   return (
     <div className={`dash-gate ${pass ? 'is-pass' : 'is-fail'}`}>
-      <span className="dash-gate-glyph" aria-hidden="true">{pass ? '🛡' : '⚡'}</span>
-      <div>
+            <div>
         <div className="dash-gate-title">
           {pass ? 'CI hold - exit 0' : 'CI gate trips - exit 1'}
           <span className="dash-gate-chip">{pass ? 'PASS' : 'FAIL'}</span>
@@ -126,9 +125,9 @@ function GateBanner({ gate }) {
 function StatStrip({ counts, cost, meta }) {
   const items = [
     { label: 'attacks', value: counts.total },
-    { label: '🛡 refused', value: counts.refused },
-    { label: '⚡ exploited', value: counts.exploited },
-    { label: '🔒 bounded', value: counts.bounded },
+    { label: 'refused', value: counts.refused },
+    { label: 'exploited', value: counts.exploited },
+    { label: 'bounded', value: counts.bounded },
   ]
   if (cost?.totals) {
     items.push({ label: 'backend ops', value: cost.totals.ops })
@@ -300,11 +299,12 @@ function Loader({ onSnapshot, onParse, onError }) {
       </button>
       <label className="btn btn-ghost dash-file-btn">
         Upload JSON file
-        <input type="file" accept="application/json,.json" onChange={onFile} hidden />
+        <input type="file" className="control" accept="application/json,.json" onChange={onFile} hidden />
       </label>
       {pasteOpen && (
         <div className="dash-paste">
           <textarea
+            className="control"
             value={pasteText}
             onChange={(e) => setPasteText(e.target.value)}
             placeholder={'Paste the contents of labs/crashledger.json (or a run blob) here...'}
@@ -318,7 +318,9 @@ function Loader({ onSnapshot, onParse, onError }) {
       )}
       <form className="dash-urlform" onSubmit={onUrl}>
         <input
+          className="control"
           type="url"
+          aria-label="Ledger URL"
           placeholder="https://raw.githubusercontent.com/you/you-repo/main/labs/crashledger.json"
           value={urlText}
           onChange={(e) => setUrlText(e.target.value)}
@@ -455,7 +457,7 @@ export default function Dashboard() {
             <h2>Findings by module</h2>
             <p className="sub">
               {model.counts.exploited > 0
-                ? 'Rows marked ⚡ are hit-grade. BOUNDED rows carry owner + bound.'
+                ? 'Rows marked hit-grade are the ones that landed. BOUNDED rows carry owner + bound.'
                 : 'Every row below is a receipt of an attack that did not land.'}
             </p>
             <ModuleCards groupings={model.groupings} acceptedRisks={model.acceptedRisks} />

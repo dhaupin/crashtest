@@ -15,7 +15,7 @@ const read = (p) => readFile(join(ROOT, p), 'utf8');
 test('nav: every docs nav.yml EXTERNAL surface appears in web navItems.js (same label + href)', async () => {
   const navYml = await read('docs/_data/nav.yml');
   const navItems = await read('site.config.js');
-  const appRoutes = await read('web/src/AppLayout.jsx');
+  const appRoutes = [await read('web/src/AppLayout.jsx'), await read('web/src/pages/routes.jsx')].join('\n');
   // docs externals that are THEIR OWN domain stay their own concern; the
   // docs' links INTO this site (crashtest.creadev.org/terms|privacy) are our
   // own routes and must exist as real routes here, not nav entries.
@@ -31,7 +31,10 @@ test('nav: every docs nav.yml EXTERNAL surface appears in web navItems.js (same 
   }
   // the docs nav's links to our own site resolve as app routes
   for (const path of ['/terms', '/privacy']) {
-    assert.ok(appRoutes.includes(`path="${path}"`), `docs nav points at ${path}; no such app route`);
+    assert.ok(
+      appRoutes.includes(`path="${path}"`) || appRoutes.includes(`path: '${path}'`),
+      `docs nav points at ${path}; no such app route`,
+    );
   }
 });
 

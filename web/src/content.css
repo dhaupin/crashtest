@@ -1,0 +1,103 @@
+/* content.css - the base content layer.
+   Semantic HTML an adopter brings should read correctly with no classes:
+   <pre>, <code>, <table>, <ul>, <p>, <a>, <blockquote>, <hr>.
+
+   Every selector sits in :where(), so its specificity is 0,0,0. A site that
+   already styles an element wins by default - no !important, no cascade
+   fight, no reset. A site that wants none of this drops the import.
+
+   Values are pack tokens only (check-tokens holds this file to the same
+   standard as the layout). Component dimensions stay literal; rhythm does
+   not. */
+
+:where(pre) {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-6);
+  padding: var(--space-14) var(--space-15);
+  margin: 0 0 var(--space-21);
+  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-8);
+  line-height: var(--leading-loose);
+  color: var(--ink);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+:where(pre code) {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+:where(code) {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2);
+  padding: 0 var(--space-2);
+  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* A table keeps its columns and scrolls on a narrow viewport. The wrapper
+   owns the overflow: display:table restores the columns the shell's own
+   `table { display:block }` guard removed. */
+:where(table) {
+  display: table;
+  border-collapse: collapse;
+  min-width: 100%;
+  margin: 0 0 var(--space-18);
+  font-size: var(--text-9);
+}
+:where(th),
+:where(td) {
+  text-align: left;
+  padding: var(--space-8) var(--space-10);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+:where(thead th) { color: var(--ink-soft); font-weight: 600; }
+:where(.table-scroll) {
+  overflow-x: auto;
+  margin: 0 0 var(--space-18);
+}
+
+:where(h2), :where(h3), :where(h4) { margin: var(--space-20) 0 var(--space-10); }
+:where(h1, h2, h3, h4, p, li, dt, dd) { color: var(--ink); }
+:where(p), :where(li), :where(td), :where(dd) { overflow-wrap: break-word; }
+:where(ul), :where(ol) { margin: 0 0 var(--space-16); padding-left: var(--space-16); }
+:where(li) { margin: 0 0 var(--space-6); }
+:where(blockquote) {
+  margin: 0 0 var(--space-18);
+  padding: var(--space-6) var(--space-14);
+  border-left: 1px solid var(--accent);
+  color: var(--ink-soft);
+}
+:where(hr) {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: var(--space-18) 0;
+}
+
+/* An <a> default alone is not enough: a block link would repaint its
+   children, so the text elements above set their own ink. */
+:where(a) { color: var(--accent); text-decoration: none; }
+:where(a:hover) { text-decoration: underline; }
+
+/* Rouge/Pygments tokens, scoped to any <pre> - the shell's own palette only
+   reaches .code and .highlight, so a bare <pre> would stay plain ink. */
+:where(pre .k, pre .kd, pre .kn, pre .kp, pre .kr, pre .kc, pre .kv,
+  pre .nc, pre .nd, pre .nb, pre .nv) { color: var(--accent); }
+:where(pre .nf, pre .fm) { color: var(--accent-deep); }
+:where(pre .s, pre .s1, pre .s2, pre .sb, pre .se, pre .ss, pre .sd,
+  pre .sx, pre .si) { color: var(--moss); }
+:where(pre .no, pre .mi, pre .mf, pre .mh) { color: var(--accent-deep); }
+:where(pre .nt, pre .ge, pre .gd) { color: var(--err); }
+:where(pre .gp, pre .gh) { color: var(--ink-soft); font-weight: 600; }
+:where(pre .c, pre .c1, pre .cm, pre .cd, pre .cs, pre .ch) {
+  color: var(--ink-soft);
+  font-style: italic;
+}

@@ -61,6 +61,7 @@ export default {
   // the pre-paint bootstrap, both switches, and the docs layout - they are NOT
   // brand, so they stay stable across rebrands.
   theme: {
+    pack: 'default',
     themeKey: 'site-theme',
     schemeKey: 'site-paint-scheme',
     defaultMode: 'light',
@@ -103,7 +104,7 @@ export default {
     { id: "monoforge", name: "Monoforge", url: "https://monoforge.creadev.org", blurb: "The stamp: new, cut, doctor, and lock, so a repo is born from proven blocks with its truth slots filled." },
     { id: "crashtest", name: "Crashtest", url: "https://crashtest.creadev.org", blurb: "Adversarial in-process QA: seeded campaigns whose verdicts refuse new exploits by name." },
     { id: "eyestruct", name: "Eyestruct", url: "https://eyestruct.creadev.org", blurb: "Deterministic look and diff over the rendered surface, with committed visual memory in labs/.eyes/." },
-    { id: "poststruct", name: "Poststruct", url: "https://poststruct.creadev.org", blurb: "Audit over what actually shipped: baked HTML, links, i18n, and feeds, plus the family voice module." },
+    { id: "poststruct", name: "Poststruct", url: "https://poststruct.creadev.org", blurb: "Audit over what shipped: baked HTML, links, i18n, and feeds, plus the family voice module." },
     { id: "govstruct", name: "Govstruct", url: "https://govstruct.creadev.org", blurb: "The controller layer: one manifest of members, one render surface per shape, one doctor that verifies suite truth." },
     { id: "memstruct", name: "Memstruct", url: "https://memstruct.creadev.org", blurb: "The memory interchange: one record format and one merge contract, so any two memory systems exchange memory without a rewrite." },
     { id: "gamestruct", name: "Gamestruct", url: "https://gamestruct.creadev.org", blurb: "One semantic tree, two lanes: the same named, role-tagged nodes serve a human on a screen reader and a machine agent, with one event stream." },
@@ -111,7 +112,7 @@ export default {
     { id: "freestruct", name: "Freestruct", url: "https://freestruct.creadev.org", blurb: "The after-build SEO layer: runs and injects over the baked output, basePath aware." },
     { id: "gistory", name: "Gistory", url: "https://gistory.creadev.org", blurb: "The prompt keeper and the prototype factory: staging trees plus the ferry that lands proven blocks." },
     { id: "stegoframe", name: "Stegoframe", url: "https://stegoframe.creadev.org", blurb: "A steganography frame for carrying payloads inside images." },
-    { id: "audithole", name: "Audithole", url: "https://audithole.creadev.org", blurb: "A hole to drop an audit through: inspect what a build actually shipped." },
+    { id: "audithole", name: "Audithole", url: "https://audithole.creadev.org", blurb: "A hole to drop an audit through: inspect what a build shipped." },
     { id: "migrare", name: "Migrare", url: "https://migrare.creadev.org", blurb: "A migration tool, parked: the work is on hold and the rebrand is deferred, so it stays a status, not a removal." },
     { id: "packstruct", name: "Packstruct", url: "https://packstruct.creadev.org", blurb: "The shared /packs spec and its zero-dependency lint CLI; one manifest, entry, and lifecycle contract." },
     { id: "creadev", name: "Creadev.org", url: "https://creadev.org", blurb: "The shop and the home site: the reference deployment every other member is proven against." },
@@ -225,4 +226,29 @@ export default {
     body: "Like an undeclared route in a crashtest run, this URL isn't on the manifest.",
     primaryCta: { label: 'Back to the harness', href: '/' },
   },
+  profile: '',
+  mount: {
+    path: '/',
+    mode: 'root',
+  },
+  layout: {
+    kit: '',
+  },
+  build: {
+    prebuild: [],
+    check: [],
+    verify: [],
+  },
+
+  // --- performance budget (gzip KB) ----------------------------------------
+  performance: {
+    jsKb: 200,
+    cssKb: 30,
+  },
+
+  // --- nav vocabulary -----------------------------------------------------
+  // ONE list the header, the burger sidebar, and the footer all render from.
+  // 'site' = internal route (NavLink-active); 'out' = external surface (the
+  // header GitHub icon replaces this entry's label there; the footer still
+  // renders the text link).
 }

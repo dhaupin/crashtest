@@ -418,3 +418,11 @@ Every family project publishes to npm; the project's own surfaces did not always
 
 - `AGENTS.md` carries the Agent time policy (railyard#125) near the top, before the layout. Prose policy, not a battery check.
 - Gates: `npm test`, `npm run check`, and `lint:docs` green.
+
+### 2026-12-14 - session: the shell is coreforge 1.5.1
+
+- **The shell.** `coreforge update` 1.1.6 -> 1.5.1; `routes.jsx` carries this site's nine routes, and the new route-table gate agrees with `site.config.routes`.
+- **The apps menu renders.** The family roster in `site.config.js` now paints into the apps menu on every page, so its blurbs are shipped prose. Two of them said "what actually shipped"; the roster's home (railyard's `packs/public/family/members/`) and both copies here (`site.config.js`, `web/src/site.config.js`) say "what shipped" now.
+- **The shipped-tree audit lane arrived with the shell**, and it found this tree's own prose debt: 34 warnings - filler words, source filenames in prose, no `h1` on the legal pages, descriptions past the snippet limit. Clearing them is a copy pass over this site's voice, not a shell concern, so the lane's budget is a ratchet at 34 (`--max-warnings 34` in `test.yml`) and only goes down. Next session's work, not a red left standing.
+- Gates: `npm test` 511 pass, `npm run build` PASS, `npx coreforge doctor` 23 gates 0 fails.
+- **No version bump.**
