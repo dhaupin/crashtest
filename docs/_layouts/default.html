@@ -17,7 +17,7 @@
 # freestruct's own adapted default.html @ 4e1facc, same-day fix.)
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="{{ site.default_mode | default: 'light' }}" data-scheme="{{ site.default_scheme | default: 'petrol' }}" data-schemes="{{ site.schemes | join: ' ' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,57 +26,16 @@
     {%- if page.noindex %}<meta name="robots" content="noindex">{% endif -%}
     <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/icon.svg">
     <meta name="color-scheme" content="light dark">
+    <link rel="stylesheet" href="{{ '/assets/docs-theme.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/content.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
     <style>
+        /* The palette is generated: docs/assets/docs-theme.css is projected from
+           the theme pack by the sync step, so the docs lane and the web surface
+           cannot disagree. Only docs-lane layout values live here. */
         :root {
-            --paper: #0a1113; --surface: #0f191c; --raised: #152126; /* petrol night (#18) - the base tokens ARE the petrol scheme, the family default */
-            --ink: #e3eaec; --ink-soft: #8ba3aa; --ink-light: #8ba3aa; /* tune BOTH toward AA on YOUR footer bg - crashtest ran 3.78:1 and it failed */
-            --accent: #8894f4; --accent-deep: #6d7bdc; --moss: #35c38e; --err: #eb7162;
-            --line: #1b2c31; --code-bg: #071013;
+            --ink-light: var(--ink-soft);
             --header-height: 54px; --sidebar-width: 240px;
-        }
-        /* Light mode: the same identity, sea-ink on pale sea paper
-           (matches the landing site's html[data-theme="light"] tokens). */
-        html[data-theme="light"] {
-            --paper: #edf3f2; --surface: #ffffff; --raised: #e2ecea;
-            --ink: #0e171b; --ink-soft: #5b7078; --ink-light: #5b7078;
-            --accent: #4353c9; --accent-deep: #3342ac; --moss: #178f62; --err: #b24c3d;
-            --line: #d3e0de; --code-bg: #e1ece9;
-        }
-        /* Paint schemes (issue #20) - the same presets the landing shell ships,
-           mirrored here so the two surfaces agree. Petrol is the default (the
-           blocks above); each scheme overrides only its identity tokens, and
-           the light half is a [data-scheme][data-theme="light"] block so light
-           always wins in every scheme (specificity, same as web/src/styles.css). */
-        html[data-scheme="golden"], html[data-scheme="jade"] {
-            --paper: #121011; --surface: #181515; --raised: #211b19;
-            --ink: #ece6df; --ink-soft: #a89c92; --ink-light: #a89c92;
-            --moss: #8fbe6f; --err: #e2665b;
-            --line: #2b2521; --code-bg: #0d0b0a;
-        }
-        html[data-scheme="golden"][data-theme="light"], html[data-scheme="jade"][data-theme="light"] {
-            --paper: #f6f1e7; --surface: #ffffff; --raised: #eae2d2;
-            --ink: #1c1712; --ink-soft: #6b6055; --ink-light: #6b6055;
-            --moss: #567a26; --err: #b04a34;
-            --line: #e0d6c3; --code-bg: #efe8d8;
-        }
-        html[data-scheme="golden"] { --accent: #f0b458; --accent-deep: #d9962c; }
-        html[data-scheme="golden"][data-theme="light"] { --accent: #a06a0c; --accent-deep: #7d5310; }
-        html[data-scheme="jade"] { --accent: #45cf83; --accent-deep: #2fae68; }
-        html[data-scheme="jade"][data-theme="light"] { --accent: #197a4c; --accent-deep: #115c39; }
-        /* Bestiary parchment (the civic bestiary palette): warm paper, ember accent. */
-        html[data-scheme="bestiary"] {
-            --paper: #12100e; --surface: #1a1714; --raised: #241f1b;
-            --ink: #ece5d9; --ink-soft: #a2978a; --ink-light: #a2978a;
-            --accent: #e0715c; --accent-deep: #c0553f;
-            --moss: #8fbe6f; --err: #e2665b;
-            --line: #2e2823; --code-bg: #0b0908;
-        }
-        html[data-scheme="bestiary"][data-theme="light"] {
-            --paper: #f4efe6; --surface: #fffdf8; --raised: #eae2d4;
-            --ink: #1b1512; --ink-soft: #6b6055; --ink-light: #6b6055;
-            --accent: #8f2d24; --accent-deep: #6f221b;
-            --moss: #567a26; --err: #b04a34;
-            --line: #ddd3c2; --code-bg: #efe8d8;
         }
         * { margin: 0; box-sizing: border-box; }
         html { background: var(--paper); color-scheme: dark; }
@@ -215,6 +174,10 @@
         .doc-footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
             color: var(--ink-light); font-size: 13px; }
         .doc-footer a { color: var(--ink-soft); }
+        .doc-updated { margin-left: 12px; color: var(--ink-light); }
+        .heading-anchor { margin-left: .4em; color: var(--ink-light); text-decoration: none; opacity: 0; }
+        h2:hover .heading-anchor, h3:hover .heading-anchor,
+        .heading-anchor:focus-visible { opacity: 1; }
 
         /* Search modal (vant shape) */
         .search-modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 1000;
@@ -248,15 +211,22 @@
         }
     </style>
     <script>
-        // Theme + paint-scheme bootstrap (before first paint): the default
-        // tokens are light/petrol, so a persisted dark theme and/or a persisted
-        // scheme need applying here. Keep the keys in sync with the toggle
-        // handlers below and with the landing shell (web/src/theme.js).
+        // Theme + paint-scheme bootstrap (before first paint): the static html
+        // tag carries the configured defaults, and a persisted theme/scheme
+        // still needs applying here. An unknown stored scheme falls back to the
+        // default. Keep the keys in sync with the toggle handlers below and
+        // with the landing shell (web/src/theme.js).
         try {
-            var s = localStorage.getItem('{{ site.scheme_key }}') || '{{ site.default_scheme }}';
-            if (s && s !== 'petrol') document.documentElement.dataset.scheme = s;
+            var el = document.documentElement;
+            var schemes = (el.dataset.schemes || '').split(' ');
+            var fallback = '{{ site.default_scheme }}';
+            if (schemes.indexOf(fallback) === -1) fallback = 'petrol';
+            var s = localStorage.getItem('{{ site.scheme_key }}') || fallback;
+            if (schemes.indexOf(s) === -1) s = fallback;
+            if (s === 'petrol') delete el.dataset.scheme;
+            else el.dataset.scheme = s;
             var t = localStorage.getItem('{{ site.theme_key }}') || '{{ site.default_mode }}';
-            document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+            el.dataset.theme = t === 'dark' ? 'dark' : 'light';
         } catch (e) {}
     </script>
 </head>
@@ -311,10 +281,8 @@
         <div class="sidebar-section">
             <div class="sidebar-title">Appearance</div>
             <select class="scheme-switch" id="schemeSwitch" aria-label="Paint scheme">
-                <option value="petrol">petrol</option>
-                <option value="golden">golden</option>
-                <option value="jade">jade</option>
-                <option value="bestiary">bestiary</option>
+                {% for scheme in site.schemes %}<option value="{{ scheme }}">{{ scheme }}</option>
+                {% endfor %}
             </select>
         </div>
     </aside>
@@ -327,8 +295,27 @@
             <a href="{{ site.site_url }}/privacy">Privacy</a>
             {% if site.npm_url %}<a href="{{ site.npm_url }}" target="_blank" rel="noopener">npm</a>{% endif %}
             <a href="{{ site.site_url }}">Web</a>
+            {%- if site.edit_url %}
+            <a class="doc-edit" href="{{ site.edit_url }}/{{ page.path }}" target="_blank" rel="noopener">Edit this page</a>
+            {%- endif %}
+            {%- assign doc_updated = site.data.updated[page.path] %}
+            {%- if doc_updated %}<span class="doc-updated">Last updated {{ doc_updated }}</span>{% endif %}
         </div>
     </main>
+
+    <script>
+        // Heading permalinks: kramdown gives every heading an id; this turns the
+        // id into a link you can copy. Guarded on the id, so a heading that has
+        // none is left alone rather than given a dead anchor.
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach(function (h) {
+            var a = document.createElement('a');
+            a.className = 'heading-anchor';
+            a.href = '#' + h.id;
+            a.setAttribute('aria-label', 'Link to this section');
+            a.textContent = '#';
+            h.appendChild(a);
+        });
+    </script>
 
     <div class="search-modal" id="searchModal">
         <div class="search-modal-content">

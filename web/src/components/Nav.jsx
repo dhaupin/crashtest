@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { NAV_ITEMS } from './navItems.js'
+import { FOOTER_EXTRAS, HEADER_LINKS, NAV_ITEMS, SIDEBAR_SECTIONS } from './navItems.js'
 import site from '../site.js'
 import ThemeSwitch from './ThemeSwitch.jsx'
 import SchemeSwitch from './SchemeSwitch.jsx'
@@ -13,31 +13,51 @@ import AppsMenu from './AppsMenu.jsx'
  * trigger. The launcher sits immediately LEFT of the burger; the paint-scheme
  * chooser rides the menu drawer, not the header.
  */
-
-// The GitHub icon replaces the header's GitHub text link (the footer still
-// carries the text link); Docs/npm stay as labeled links in the menu.
-const HEADER_LINKS = NAV_ITEMS.filter(i => i.label !== 'GitHub')
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
+  const burgerRef = useRef(null)
+  const sidebarRef = useRef(null)
+  const wasOpen = useRef(false)
 
-  // Route change closes the drawer (and Escape dismisses it).
+  // Route change closes the drawer.
   useEffect(() => { setOpen(false) }, [location.pathname])
+
+  // Opening moves focus into the drawer; closing gives it back to the trigger.
+  useEffect(() => {
+    if (open) sidebarRef.current?.querySelector('a, button')?.focus()
+    else if (wasOpen.current) burgerRef.current?.focus()
+    wasOpen.current = open
+  }, [open])
+
+  // Escape closes; Tab cycles inside the drawer while it is open.
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    const onKey = (e) => {
+      if (e.key === 'Escape') { setOpen(false); return }
+      if (e.key !== 'Tab' || !sidebarRef.current) return
+      const focusable = sidebarRef.current.querySelectorAll('a, button')
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [open])
 
   const cls = ({ isActive }) => (isActive ? 'active' : undefined)
+  const navLink = (item, onClick) => item.to
+    ? <NavLink key={item.label} to={item.to} end={item.end} className={cls} onClick={onClick}>{item.label}</NavLink>
+    : <a key={item.label} href={item.href} {...(item.group === 'out' ? { target: '_blank', rel: 'noreferrer' } : {})}>{item.label}</a>
 
   return (
     <>
       <nav className="nav">
         <div className="wrap nav-inner">
           <Link to="/" className="brand" onClick={() => setOpen(false)}>
-            <img src="/icon.svg" alt="" className="brand-logo" aria-hidden="true" />
+            <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="brand-logo" aria-hidden="true" />
             <span className="brand-word"><span className="brand-accent">{site.wordmark.accent}</span>{site.wordmark.rest}</span>
             {site.badge && <span className="brand-badge">{site.badge}</span>}
           </Link>
@@ -53,15 +73,11 @@ export default function Nav() {
             </a>
             <ThemeSwitch />
             <div className="nav-links">
-              {HEADER_LINKS.map(item => (
-                item.to
-                  ? <NavLink key={item.label} to={item.to} end={item.end} className={cls}>{item.label}</NavLink>
-                  : <a key={item.label} href={item.href} {...(item.group === 'out'
-                      ? { target: '_blank', rel: 'noreferrer' } : {})}>{item.label}</a>
-              ))}
+              {HEADER_LINKS.map(item => navLink(item))}
             </div>
             <AppsMenu />
             <button
+              ref={burgerRef}
               className="nav-burger"
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
@@ -78,27 +94,30 @@ export default function Nav() {
       </nav>
 
       <div className={'nav-overlay' + (open ? ' open' : '')} onClick={() => setOpen(false)} aria-hidden="true" />
-      <aside className={'nav-sidebar' + (open ? ' open' : '')} aria-hidden={!open}>
+      <aside ref={sidebarRef} className={'nav-sidebar' + (open ? ' open' : '')} aria-hidden={!open}>
         <div className="nav-sidebar-title">Menu</div>
         <ul className="nav-sidebar-nav">
           {NAV_ITEMS.map(item => (
-            <li key={item.label}>
-              {item.to
-                ? <NavLink to={item.to} end={item.end} className={cls} onClick={() => setOpen(false)}>{item.label}</NavLink>
-                : <a href={item.href} target="_blank" rel="noreferrer">{item.label}</a>}
-            </li>
+            <li key={item.label}>{navLink(item, () => setOpen(false))}</li>
           ))}
         </ul>
+        {SIDEBAR_SECTIONS.map(section => (
+          <Fragment key={section.title}>
+            <div className="nav-sidebar-title">{section.title}</div>
+            <ul className="nav-sidebar-nav">
+              {section.links.map(item => (
+                <li key={item.label}>{navLink(item, () => setOpen(false))}</li>
+              ))}
+            </ul>
+          </Fragment>
+        ))}
         <div className="nav-sidebar-title">Appearance</div>
         <div className="nav-sidebar-scheme"><SchemeSwitch /></div>
         <div className="nav-sidebar-title">Legal</div>
-        {/* Plain Link (not NavLink): LinkWithRef spreads className straight
-            onto the <a>, and a function className there ships a React dev
-            warning during prerender ("Invalid value for prop className") -
-            these two links are footer-shape, no active state wanted. */}
         <ul className="nav-sidebar-nav">
-          <li><Link to="/terms" onClick={() => setOpen(false)}>Terms</Link></li>
-          <li><Link to="/privacy" onClick={() => setOpen(false)}>Privacy</Link></li>
+          {FOOTER_EXTRAS.filter(i => i.href.startsWith('/')).map(i => (
+            <li key={i.label}><Link to={i.href} onClick={() => setOpen(false)}>{i.label}</Link></li>
+          ))}
         </ul>
       </aside>
     </>

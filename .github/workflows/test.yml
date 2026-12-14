@@ -45,7 +45,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
 
@@ -53,9 +53,8 @@ jobs:
         run: |
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
 
-      # The gates over YOUR tree: brand census, docs frontmatter/links/style/
-      # fiction/liquid, theme parity, language. `coreforge check` resolves your
-      # site root by walking up to site.config.js.
+      # Your own tests. The shell's gates are not here: they run further down,
+      # after the build, where the dist-reading ones have bytes to read.
       - name: Battery (npm test)
         run: npm test
 
@@ -71,7 +70,7 @@ jobs:
       # fix if packstruct is missing. Empty tree is a clean pass; the first
       # pack.json is gated from its first commit.
       - name: Install packstruct (pinned)
-        run: npm install --no-save --no-audit --no-fund packstruct@1.1.4
+        run: npm install --no-save --no-audit --no-fund packstruct@1.1.5
 
       - name: packstruct lint packs/
         run: npm run lint:packs
@@ -94,7 +93,7 @@ jobs:
       # battery only refuses unexplained drift.
       - name: Install eyestruct (pinned, parked until labs/.eyes lands)
         if: ${{ hashFiles('labs/.eyes/manifest.yml') != '' }}
-        run: npm install --no-save --no-audit --no-fund eyestruct@1.4.0
+        run: npm install --no-save --no-audit --no-fund eyestruct@1.5.0
 
       - name: Eyestruct gate (visual memory)
         if: ${{ hashFiles('labs/.eyes/manifest.yml') != '' }}
@@ -107,8 +106,45 @@ jobs:
       - name: Web build (prestruct prerender)
         run: npm run build --prefix web
 
+      # The tree gate over YOUR source: routes/sitemap agreement, the head
+      # contract, token and theme-pack ownership, a11y and contrast, icons,
+      # forms, media, overlays, docs frontmatter/links/style, language. It
+      # runs after the build so the dist-reading gates (head, shipped,
+      # performance) have bytes to read, and it prints how many gates ran and
+      # how many were skipped. `npx coreforge check --all` widens it to the
+      # opt-in tier when you want everything that can run.
+      #
+      # It runs BEFORE poststruct is installed on purpose: the shell's shipped
+      # leg arms the family voice pack at a zero budget the moment the tool is
+      # present, and this tree's copy carries the backlog the lane below
+      # ratchets. One budget, one owner - the audit step - until the copy pass
+      # clears it (coreforge#206 asks the gate to read a declared budget).
+      - name: Tree gates (coreforge check)
+        run: npx --no-install coreforge check
+
+      # poststruct audits the bytes that shipped, not the source that produced
+      # them: head tags, canonical, sitemap, JSON-LD, one-h1, skip link, and
+      # the rendered text (the prose pack). The shell emits all of it, so a
+      # stamped site starts clean; a hand-edit that drops a tag or leaves a
+      # filename in prose dies here instead of in a scraper. PINNED to npm
+      # 1.5.0.
+      #
+      # The budget is a ratchet, not zero: the copy this tree had already
+      # shipped carried 34 warnings when the lane arrived (filler words, source
+      # filenames in prose, no h1 on the legal pages, descriptions past the
+      # snippet limit). Clearing them is a copy pass over this site's voice,
+      # tracked in labs/TASKS.md - the number here only goes down, so a new
+      # page that adds a warning still fails.
+      - name: Install poststruct (pinned)
+        run: npm install --no-save --no-audit --no-fund poststruct@1.5.0
+
+      - name: poststruct audit web/dist (the shipped tree)
+        run: |
+          printf '{"packs":["node_modules/poststruct/packs/public/prose"]}\n' > poststruct.config.json
+          node node_modules/poststruct/bin/cli.mjs audit web/dist --max-warnings 34
+
       - name: Setup Ruby
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
         with:
           ruby-version: '3.4'
           bundler-cache: true

@@ -1,13 +1,13 @@
-/** AppLayout - the shell layout (no BrowserRouter ever in this file). */
+/** AppLayout - the shell frame; the site's layout.jsx overrides slots. */
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { mountIslands } from './islands.js'
-import { islands }      from './AppIslands.jsx'
+import { islands } from './AppIslands.jsx'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
-import Home from './pages/Home.jsx'
-import Terms from './pages/Terms.jsx'
-import Privacy from './pages/Privacy.jsx'
+import { routes as siteRoutes } from './pages/routes.jsx'
+import { slots as siteSlots } from './pages/layout.jsx'
+import { ShellBefore, ShellAfter } from './pages/shell.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollToTop() {
@@ -21,20 +21,35 @@ function ScrollToTop() {
 }
 
 export default function AppLayout() {
-  return (
+  const { pathname } = useLocation()
+  const slots = siteSlots || {}
+  const NavSlot = slots.Nav || Nav
+  const FooterSlot = slots.Footer || Footer
+  const MainSlot = slots.Main
+  const AsideSlot = slots.Aside
+  const LayoutSlot = slots.Layout
+
+  const routes = (
+    <Routes key={pathname}>
+      {siteRoutes.map(({ path, element }) => (
+        <Route key={path} path={path} element={element} />
+      ))}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  )
+
+  const frame = (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <ScrollToTop />
-      <Nav />
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/privacy" element={<Privacy />} />
-          {/* add your routes here, one Route per ssr.config.js entry */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
+      <ShellBefore />
+      <NavSlot />
+      <main id="main">{MainSlot ? <MainSlot>{routes}</MainSlot> : routes}</main>
+      {AsideSlot && <aside className="site-aside"><AsideSlot /></aside>}
+      <FooterSlot />
+      <ShellAfter />
     </>
   )
+
+  return LayoutSlot ? <LayoutSlot>{frame}</LayoutSlot> : frame
 }

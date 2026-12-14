@@ -9,7 +9,7 @@ nav_order: 2
 # The coreforge CLI
 
 coreforge is a service, not a package you import into a build. It ships one
-command, `coreforge`, with five site verbs and three release verbs. The site
+command, `coreforge`, with six site verbs and three release verbs. The site
 verbs stamp a shell into your repo and keep its derived surfaces honest; the
 release verbs are the ladder your `publish.yml` calls on a tag.
 
@@ -25,7 +25,7 @@ refuses an identity literal that lives anywhere but the one file.
 | ---- | ------------ |
 | `coreforge create [dir]` | scaffold the shell into `dir` from a `site.json` answer file or flags. Never clobbers an existing file. |
 | `coreforge sync [dir]` | regenerate the derived surfaces from `site.config.js`. `--check` refuses drift instead of writing. |
-| `coreforge build [dir]` | install the web deps if needed, then run the engine build (prestruct prerender plus the 404 repair). |
+| `coreforge build [dir]` | install the web deps if needed, run the web build (prestruct prerender), then the head and shipped-tree audits. `--check` and `--verify` add the site's own hooks from `site.config.build`. |
 | `coreforge check [dir]` | run the gates over the tree. This is the verb CI calls. |
 | `coreforge doctor [dir]` | the truth battery: config, placeholder residue, derived freshness, then the gates. Exit 0 is PASS only when nothing failed. |
 | `coreforge update [dir]` | move the shell to the installed coreforge without clobbering the site. `--check` reports and exits 1 when behind; `--dry-run` prints; `--adopt` baselines a pre-receipt site. |
@@ -51,9 +51,9 @@ mkdir acme && cd acme
 cat > site.json <<'JSON'
 {
   "name": "acme",
-  "url": "https://acme.creadev.org",
+  "url": "https://acme.example.com",
   "repo": "https://github.com/acme/acme",
-  "docsHost": "https://docs.creadev.org",
+  "docsHost": "https://docs.acme.example.com",
   "docsBaseurl": "/acme"
 }
 JSON
