@@ -383,7 +383,7 @@ export default function Dashboard() {
             <p className="sub">
               What you see is not sample data - it is crashtest eating its own cooking: the
               committed CI ledger of our own hardened demo app, baked into this page at
-              build time. Point the loader below at your own labs/crashledger.json or a CI
+              build time. Point the loader below at your own <code>labs/crashledger.json</code> or a CI
               run blob to see yours instead.
             </p>
           )}

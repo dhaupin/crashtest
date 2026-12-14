@@ -171,7 +171,7 @@ html[data-theme="light"] .theme-switch .icon-moon { display: block; }
 
 /* --- sections / cards --- */
 .section { padding: var(--space-21) 0; }
-.section h2 { font-size: var(--text-15); margin: 0 0 var(--space-5); }
+.section h1, .section h2 { font-size: var(--text-15); margin: 0 0 var(--space-5); }
 .section .sub { color: var(--ink-soft); margin: 0 0 var(--space-15); font-size: var(--text-10); }
 
 /* Section heading with a small accent rule above it (the lander's rhythm). */

@@ -7,11 +7,11 @@ export default function Privacy() {
     <section className="section" style={{ paddingTop: 56 }}>
       <div className="wrap legal">
         <p className="eyebrow">The short version first</p>
-        <h2>Privacy</h2>
+        <h1>Privacy</h1>
         <p className="sub">
           The CLI collects <strong>nothing</strong>. Runs are in-process, so
           your source and findings never leave your machine. This site keeps
-          its own honesty standard: no hidden state and no silent tracking - just docs.
+          its own honesty standard: no hidden state and no silent tracking - only docs.
         </p>
 
         <h3>The crashtest tool</h3>
@@ -19,7 +19,7 @@ export default function Privacy() {
           <li><strong>No telemetry</strong> - the CLI collects zero data, makes no network calls, phones no home</li>
           <li><strong>Your findings stay yours</strong> - reports and ledgers are files in your repo, under your control</li>
           <li><strong>Never a secret</strong> - fake values arm the watermark probes; the docs, not the source, matter</li>
-          <li><strong>npm install traffic</strong> - npm's own registry logging applies, as with any package; we see none of it</li>
+          <li><code>npm install</code> traffic - npm's own registry logging applies, as with any package; we see none of it</li>
         </ul>
 
         <h3>This website</h3>
@@ -53,7 +53,7 @@ export default function Privacy() {
         </p>
 
         <p style={{ marginTop: 26 }}>
-          <Link to="/" className="btn btn-ghost">Back to the harness</Link>
+          <Link to="/" className="btn btn-ghost">Back to the home page</Link>
         </p>
 
         <p className="legal-family">
