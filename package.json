@@ -35,7 +35,7 @@
     "node": ">=18.17"
   },
   "devDependencies": {
-    "coreforge": "1.7.0",
+    "coreforge": "1.8.3",
     "packstruct": "1.1.5"
   },
   "scripts": {
