@@ -69,7 +69,7 @@ jobs:
     needs: sync-check
     # Pinned to the lane's SHA (pins, never floats): a moving @main would let
     # the runbook change under us between runs.
-    uses: dhaupin/freestruct/.github/workflows/docs-lane.yml@b8abfbdc2c2128b8718227cc11fdf82622651b4b # freestruct v1.6.0
+    uses: dhaupin/freestruct/.github/workflows/docs-lane.yml@55c6f3990bf09cc086021350b3d348aac38e4003 # freestruct v1.7.0
     with:
       ruby-version: '3.4'
       freestruct-version: '1.6.0'
